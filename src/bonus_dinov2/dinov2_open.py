@@ -1,7 +1,7 @@
 """Bonus, open track: frozen DINOv2 ViT-S/14 features, with and without a small metric head,
 compared with frozen ImageNet ResNet-18 features.
 
-  python src/dinov2_open.py
+  python -m src.bonus_dinov2.dinov2_open
 
 1. Every image is embedded once by the frozen model (same 224 px center crop for both models).
 2. "none": retrieval directly on the frozen features, and the linear probe of E1.
@@ -27,11 +27,11 @@ import pandas as pd
 import torch
 import torch.nn as nn
 
-from common import (CKPT_DIR, DEVICE_NAME, HW_DIR, LOG_DIR, RESULTS_PATH, CachedImages, Evaluator, device, embed,
+from src.core.common import (CKPT_DIR, DEVICE_NAME, HW_DIR, LOG_DIR, RESULTS_PATH, CachedImages, Evaluator, device, embed,
                     eval_tf, load_index_and_splits, log_compute, resnet18_backbone, save_checkpoint, save_result,
                     seed_everything, sync)
-from retrieval_eval import retrieval_metrics
-from train_metric import METRIC_LOG_DIR, N_CLASSES, PKBatchSampler, ProxyAnchor
+from src.core.retrieval_eval import retrieval_metrics
+from src.e2_e3_metric.train_metric import METRIC_LOG_DIR, N_CLASSES, PKBatchSampler, ProxyAnchor
 
 MODELS = ["resnet18_imagenet", "dinov2_vits14"]
 LRS = [1e-4, 1e-3, 1e-2, 3e-2]

@@ -1,6 +1,6 @@
 """Collapse check of the B1, E2 and semi-hard tuning checkpoints on the val split (the test split is not used).
 
-  python src/check_collapse.py
+  python -m src.e2_e3_metric.check_collapse
 
 Mean cosine is the average cosine similarity over all pairs of val embeddings: close to 1 means that all images
 are mapped to almost the same point. std_ratio is std_per_dim divided by its healthy value 1/sqrt(D).
@@ -10,9 +10,9 @@ import json
 
 import numpy as np
 
-from common import CKPT_DIR, LOG_DIR, Evaluator, collapse_stats, embed, load_backbone, load_index_and_splits
-from common import resnet18_backbone
-from retrieval_eval import l2_normalize
+from src.core.common import CKPT_DIR, LOG_DIR, Evaluator, collapse_stats, embed, load_backbone, load_index_and_splits
+from src.core.common import resnet18_backbone
+from src.core.retrieval_eval import l2_normalize
 
 if __name__ == "__main__":
     ev, out = Evaluator(*load_index_and_splits()), {}

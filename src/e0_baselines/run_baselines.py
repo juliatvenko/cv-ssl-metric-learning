@@ -4,11 +4,11 @@ B0 and B2 are scored on val and test and appended to results.json (gpu_minutes =
 The E1 reference (epoch 0 of the SSL curves: val mAP@R, linear probe, collapse stats of the
 ImageNet backbone) is written to logs/e1_reference.json.
 
-Run once:  python src/run_baselines.py
+Run once:  python -m src.e0_baselines.run_baselines
 """
 import json
 
-from common import LOG_DIR, Evaluator, collapse_stats, embed, load_index_and_splits, resnet18_backbone, seed_everything
+from src.core.common import LOG_DIR, Evaluator, collapse_stats, embed, load_index_and_splits, resnet18_backbone, seed_everything
 
 SEED = 0
 cub, splits = load_index_and_splits()

@@ -7,6 +7,6 @@ export PATH="$HOME/miniconda3/envs/cv-hw4/bin:$PATH"   # use the cv-hw4 Python e
 mkdir -p logs
 while pgrep -f 'run_e1\.sh' >/dev/null; do sleep 60; done
 caffeinate -is sh -c '
-  python src/train_ssl.py --method simclr --epochs 100 --batch_size 128 --lr_backbone 1e-5 --run_name simclr_lr1e-5 &&
-  python src/train_ssl.py --method vicreg --epochs 100 --batch_size 128 --lr_backbone 1e-5 --run_name vicreg_lr1e-5
+  python -m src.e1_ssl.train_ssl --method simclr --epochs 100 --batch_size 128 --lr_backbone 1e-5 --run_name simclr_lr1e-5 &&
+  python -m src.e1_ssl.train_ssl --method vicreg --epochs 100 --batch_size 128 --lr_backbone 1e-5 --run_name vicreg_lr1e-5
 ' 2>&1 | tee -a logs/e1_lowlr_night.log

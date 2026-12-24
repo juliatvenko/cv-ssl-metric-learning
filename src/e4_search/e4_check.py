@@ -1,6 +1,6 @@
 """E4 check: how many of the exact top-10 results are the query itself or a noisy copy of the query.
 
-  python src/e4_check.py --ckpt checkpoints/metric/<best run>.pt
+  python -m src.e4_search.e4_check --ckpt checkpoints/metric/<best run>.pt
 
 Uses the same catalog as e4_ann.py (200,000 vectors, noise 0.5, seed 0). Writes logs/e4_check.json.
 """
@@ -11,9 +11,9 @@ import torch   # noqa: F401  (before faiss, so both use torch's OpenMP library)
 import faiss
 import numpy as np
 
-from common import LOG_DIR, CachedImages, embed, eval_tf, load_backbone, load_index_and_splits
-from e4_ann import make_synthetic_catalog
-from retrieval_eval import l2_normalize
+from src.core.common import LOG_DIR, CachedImages, embed, eval_tf, load_backbone, load_index_and_splits
+from src.e4_search.e4_ann import make_synthetic_catalog
+from src.core.retrieval_eval import l2_normalize
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser()

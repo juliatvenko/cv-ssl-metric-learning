@@ -1,10 +1,10 @@
 """Runs B1, the E2 tuning, the E2 table and E3 one after another. Finished runs are skipped, so it can be restarted.
 
-  python src/run_metric.py b1
-  python src/run_metric.py tune --ssl_ckpt checkpoints/<run>_best_ssl.pt --ssl_name ssl:<method>
-  python src/run_metric.py e2   --ssl_ckpt ... --ssl_name ...
-  python src/run_metric.py e3   --ssl_ckpt ... --ssl_name ...
-  python src/run_metric.py all  --ssl_ckpt ... --ssl_name ...      (everything above, about 5 hours)
+  python -m src.e2_e3_metric.run_metric b1
+  python -m src.e2_e3_metric.run_metric tune --ssl_ckpt checkpoints/<run>_best_ssl.pt --ssl_name ssl:<method>
+  python -m src.e2_e3_metric.run_metric e2   --ssl_ckpt ... --ssl_name ...
+  python -m src.e2_e3_metric.run_metric e3   --ssl_ckpt ... --ssl_name ...
+  python -m src.e2_e3_metric.run_metric all  --ssl_ckpt ... --ssl_name ...      (everything above, about 5 hours)
 
 tune: backbone learning rate for each of the four cells (loss x init), seed 0, val only.
 --losses triplet_sh runs a stage for the semi-hard triplet loss only (see scripts/run_triplet_sh.sh).
@@ -19,8 +19,8 @@ import sys
 
 import numpy as np
 
-from common import HW_DIR
-from train_metric import METRIC_LOG_DIR
+from src.core.common import HW_DIR
+from src.e2_e3_metric.train_metric import METRIC_LOG_DIR
 
 LOSSES = ["triplet_bh", "proxy_anchor"]
 LRS = ["3e-5", "1e-4", "3e-4"]
@@ -32,7 +32,7 @@ def summary(run):
 
 
 def train(run, *extra):
-    cmd = [sys.executable, "src/train_metric.py", "--run_name", run, *map(str, extra)]
+    cmd = [sys.executable, "-m", "src.e2_e3_metric.train_metric", "--run_name", run, *map(str, extra)]
     print("\n$", " ".join(cmd[1:]), flush=True)
     subprocess.run(cmd, cwd=HW_DIR, check=True)
 

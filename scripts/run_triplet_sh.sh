@@ -10,12 +10,12 @@ PY="$HOME/miniconda3/envs/cv-hw4/bin/python"
 SSL="--ssl_ckpt checkpoints/vicreg_lr1e-5_last.pt --ssl_name ssl:vicreg"
 {
   if [ "$1" = "pilot" ]; then
-    caffeinate -is "$PY" src/train_metric.py --loss triplet_sh --init checkpoints/vicreg_lr1e-5_last.pt \
+    caffeinate -is "$PY" -m src.e2_e3_metric.train_metric --loss triplet_sh --init checkpoints/vicreg_lr1e-5_last.pt \
       --init_name ssl:vicreg --lr_backbone 1e-4 --no_test --run_name tune_triplet_sh_ssl_lr1e-4 &&
-    "$PY" src/check_collapse.py
+    "$PY" -m src.e2_e3_metric.check_collapse
   else
-    caffeinate -is "$PY" src/run_metric.py tune --losses triplet_sh $SSL &&
-    caffeinate -is "$PY" src/run_metric.py e2 --losses triplet_sh $SSL &&
-    "$PY" src/check_collapse.py
+    caffeinate -is "$PY" -m src.e2_e3_metric.run_metric tune --losses triplet_sh $SSL &&
+    caffeinate -is "$PY" -m src.e2_e3_metric.run_metric e2 --losses triplet_sh $SSL &&
+    "$PY" -m src.e2_e3_metric.check_collapse
   fi
 } 2>&1 | tee -a logs/triplet_sh.log

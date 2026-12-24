@@ -1,6 +1,6 @@
 """Checks of the data pipeline: leaks between splits, labels, batches, and L2 normalization. Nothing is trained.
 
-  python src/check_data.py
+  python -m src.dataset.check_data
 
 Writes logs/check_data.json, figures/check_ssl_batch.png (two views of each image) and figures/check_pk_batch.png
 (one row per species).
@@ -15,10 +15,10 @@ import numpy as np
 import torch
 from torch.utils.data import DataLoader
 
-from common import (HW_DIR, IMAGENET_MEAN, IMAGENET_STD, LOG_DIR, CachedImages, TwoViewDataset, cache_path,
+from src.core.common import (HW_DIR, IMAGENET_MEAN, IMAGENET_STD, LOG_DIR, CachedImages, TwoViewDataset, cache_path,
                     load_index_and_splits, seed_everything, ssl_aug, train_tf)
-from retrieval_eval import retrieval_metrics
-from train_metric import PKBatchSampler, triplet_batch_hard
+from src.core.retrieval_eval import retrieval_metrics
+from src.e2_e3_metric.train_metric import PKBatchSampler, triplet_batch_hard
 
 
 def show(x):

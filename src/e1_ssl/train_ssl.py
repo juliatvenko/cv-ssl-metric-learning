@@ -15,9 +15,9 @@ What the script does
     and test retrieval once, appended to results.json.
 
 Examples
-  python src/train_ssl.py --method simclr --smoke        # 10 steps, speed check, writes nothing to results.json
-  python src/train_ssl.py --method simclr --epochs 100
-  python src/train_ssl.py --method vicreg --epochs 100
+  python -m src.e1_ssl.train_ssl --method simclr --smoke        # 10 steps, speed check, writes nothing to results.json
+  python -m src.e1_ssl.train_ssl --method simclr --epochs 100
+  python -m src.e1_ssl.train_ssl --method vicreg --epochs 100
 """
 import argparse
 import csv
@@ -31,7 +31,7 @@ import torch.nn as nn
 import torch.nn.functional as F
 from torch.utils.data import DataLoader
 
-from common import (CKPT_DIR, LOG_DIR, DEVICE_NAME, Evaluator, TwoViewDataset, checkpoint_state, collapse_stats,
+from src.core.common import (CKPT_DIR, LOG_DIR, DEVICE_NAME, Evaluator, TwoViewDataset, checkpoint_state, collapse_stats,
                     device, embed, load_index_and_splits, log_compute, resnet18_backbone, save_checkpoint,
                     seed_everything, ssl_aug, sync)
 
@@ -101,7 +101,7 @@ def lr_factor(step, total_steps, warmup_steps):
 def monitor(backbone, projector, ev):
     """Frozen-backbone retrieval on val, plus collapse indicators for backbone and projector outputs."""
     feats, labels = embed(backbone, ev.sets["val"])
-    from retrieval_eval import retrieval_metrics
+    from src.core.retrieval_eval import retrieval_metrics
     m = retrieval_metrics(feats, labels)
     projector.eval()
     proj = projector(torch.from_numpy(feats).to(device)).float().cpu().numpy()

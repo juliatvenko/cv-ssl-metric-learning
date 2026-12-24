@@ -17,7 +17,7 @@ The epoch is selected on `val`; `test` is scored once, on that epoch. With --no_
 A run whose logs/metric/<run>_summary.json exists is skipped.
 
 Example
-  python src/train_metric.py --loss proxy_anchor --init imagenet --seed 0 --run_name E2_proxy_anchor_imagenet_s0
+  python -m src.e2_e3_metric.train_metric --loss proxy_anchor --init imagenet --seed 0 --run_name E2_proxy_anchor_imagenet_s0
 """
 import argparse
 import csv
@@ -31,7 +31,7 @@ import torch.nn as nn
 import torch.nn.functional as F
 from torch.utils.data import DataLoader
 
-from common import (CKPT_DIR, DEVICE_NAME, LOG_DIR, CachedImages, Evaluator, checkpoint_state, device,
+from src.core.common import (CKPT_DIR, DEVICE_NAME, LOG_DIR, CachedImages, Evaluator, checkpoint_state, device,
                     load_backbone, load_index_and_splits, log_compute, resnet18_backbone, save_checkpoint,
                     seed_everything, sync, train_tf)
 

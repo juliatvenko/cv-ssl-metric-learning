@@ -1,13 +1,13 @@
 """Download CUB-200-2011 (about 1.1 GB) into ./data and build the 256 px image cache (about 2.3 GB).
 
-Run once:  python src/prep_data.py
+Run once:  python -m src.dataset.prep_data
 """
 import time
 
 import numpy as np
 
-from common import CACHE_SIZE, CUB_DIR, DATA_ROOT, cache_path, load_index_and_splits
-from retrieval_eval import download_cub, load_cub_images
+from src.core.common import CACHE_SIZE, CUB_DIR, DATA_ROOT, cache_path, load_index_and_splits
+from src.core.retrieval_eval import download_cub, load_cub_images
 
 t0 = time.time()
 download_cub(DATA_ROOT)

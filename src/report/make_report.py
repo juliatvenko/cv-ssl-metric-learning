@@ -1,9 +1,9 @@
 """Tables and plots for E1-E3 from the saved logs, and the entry point that reproduces the main table.
 
-  python src/make_report.py              tables and figures from the logged runs (no GPU)
-  python src/make_report.py --recompute  also reload every E2/E3/B1 checkpoint, score it on test again and
+  python -m src.report.make_report              tables and figures from the logged runs (no GPU)
+  python -m src.report.make_report --recompute  also reload every E2/E3/B1 checkpoint, score it on test again and
                                      compare with the logged number; results.json is not changed
-  python src/make_report.py --e1_probe   also run the linear probe on the last epoch of every E1 run (few minutes)
+  python -m src.report.make_report --e1_probe   also run the linear probe on the last epoch of every E1 run (few minutes)
 
 Writes figures/e1_curves.png, tables/e1_table.md, figures/e3_label_efficiency.png and tables/main_table.md.
 """
@@ -15,8 +15,8 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import pandas as pd
 
-from common import CKPT_DIR, HW_DIR, LOG_DIR
-from train_metric import METRIC_LOG_DIR
+from src.core.common import CKPT_DIR, HW_DIR, LOG_DIR
+from src.e2_e3_metric.train_metric import METRIC_LOG_DIR
 
 FIG, TAB = HW_DIR / "figures", HW_DIR / "tables"
 
@@ -67,7 +67,7 @@ def e1_curves():
 def e1_final_epoch():
     """Linear probe and collapse check of the last epoch of every E1 run (test split is not used)."""
     import torch
-    from common import Evaluator, load_backbone, load_index_and_splits
+    from src.core.common import Evaluator, load_backbone, load_index_and_splits
     ev, out = Evaluator(*load_index_and_splits()), {}
     for _, _, _, run, d in e1_logs():
         path = CKPT_DIR / f"{run}_last.pt"
@@ -158,8 +158,8 @@ def e3_plot(df):
 
 
 def recompute(df):
-    from common import Evaluator, embed, load_backbone, load_index_and_splits
-    from retrieval_eval import retrieval_metrics
+    from src.core.common import Evaluator, embed, load_backbone, load_index_and_splits
+    from src.core.retrieval_eval import retrieval_metrics
     ev = Evaluator(*load_index_and_splits())
     for r in df.itertuples():
         m = retrieval_metrics(*embed(load_backbone(CKPT_DIR / "metric" / r.ckpt), ev.sets["test"]))

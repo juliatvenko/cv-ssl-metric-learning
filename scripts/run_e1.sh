@@ -8,6 +8,6 @@ cd "$(dirname "$0")/.."
 export PATH="$HOME/miniconda3/envs/cv-hw4/bin:$PATH"   # use the cv-hw4 Python even if the env is not active
 mkdir -p logs
 caffeinate -is sh -c '
-  python src/train_ssl.py --method simclr --epochs 100 --batch_size 128 &&
-  python src/train_ssl.py --method vicreg --epochs 100 --batch_size 128
+  python -m src.e1_ssl.train_ssl --method simclr --epochs 100 --batch_size 128 &&
+  python -m src.e1_ssl.train_ssl --method vicreg --epochs 100 --batch_size 128
 ' 2>&1 | tee -a logs/e1_night.log

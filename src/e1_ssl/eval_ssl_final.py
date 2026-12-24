@@ -1,6 +1,6 @@
 """E1: test retrieval of the last epoch (100) of the chosen setting of each SSL method.
 
-  python src/eval_ssl_final.py
+  python -m src.e1_ssl.eval_ssl_final
 
 The setting (lr 1e-5) was chosen on val before this script was run. train_ssl.py scored the runs at their best val
 epoch, which was epoch 0 for this pair, so those rows of results.json only repeat B2.
@@ -12,7 +12,7 @@ import time
 import pandas as pd
 import torch
 
-from common import (CKPT_DIR, LOG_DIR, RESULTS_PATH, Evaluator, load_backbone, load_index_and_splits, log_compute)
+from src.core.common import (CKPT_DIR, LOG_DIR, RESULTS_PATH, Evaluator, load_backbone, load_index_and_splits, log_compute)
 
 RUNS = {"simclr_lr1e-5": "simclr", "vicreg_lr1e-5": "vicreg"}
 

@@ -1,6 +1,6 @@
 """LaTeX tables of the report, written from the logs. Nothing is typed by hand and nothing is trained or scored.
 
-  python report/make_tables.py
+  python -m src.report.make_tables
 
 Reads results.json, compute_log.csv, tables/e4.csv and logs/. Writes report/tables/*.tex.
 Standard deviations are sample standard deviations (n - 1) over seeds.
@@ -10,7 +10,7 @@ from pathlib import Path
 
 import pandas as pd
 
-HW = Path(__file__).resolve().parent.parent
+HW = Path(__file__).resolve().parents[2]
 OUT = HW / "report" / "tables"
 RUNS = [r for r in json.loads((HW / "results.json").read_text())["runs"] if r["split"] == "test"]
 VAL = {r["name"]: r for r in json.loads((HW / "results.json").read_text())["runs"] if r["split"] == "val"}

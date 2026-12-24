@@ -1,6 +1,6 @@
 """E5: t-SNE of 10 unseen species for three models, and failure cases of the best model.
 
-  python src/e5_analysis.py --ssl_ckpt checkpoints/<run>_best_ssl.pt --best_ckpt checkpoints/metric/<best run>.pt
+  python -m src.e5_analysis.e5_analysis --ssl_ckpt checkpoints/<run>_best_ssl.pt --best_ckpt checkpoints/metric/<best run>.pt
 
 t-SNE runs in a separate process (e5_tsne.py) without torch and faiss: scikit-learn ships its own OpenMP
 library, and loading a second copy next to torch's can crash Python on macOS.
@@ -16,8 +16,8 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
-from common import HW_DIR, Evaluator, embed, load_backbone, load_index_and_splits, resnet18_backbone
-from retrieval_eval import l2_normalize
+from src.core.common import HW_DIR, Evaluator, embed, load_backbone, load_index_and_splits, resnet18_backbone
+from src.core.retrieval_eval import l2_normalize
 
 p = argparse.ArgumentParser()
 p.add_argument("--ssl_ckpt", required=True)
@@ -44,7 +44,7 @@ npz = HW_DIR / "tables" / "e5_tsne_input.npz"
 np.savez(npz, titles=np.array(list(embs)), labels=labels[keep], species=species,
          names=np.array([names[c] for c in species]),
          **{f"emb{i}": l2_normalize(e[keep]) for i, e in enumerate(embs.values())})
-subprocess.run([sys.executable, str(HW_DIR / "src" / "e5_tsne.py"), str(npz), str(HW_DIR / "figures" / "e5_tsne.png")],
+subprocess.run([sys.executable, str(HW_DIR / "src" / "e5_analysis" / "e5_tsne.py"), str(npz), str(HW_DIR / "figures" / "e5_tsne.png")],
                check=True)
 
 # ---- 2. failure cases: random queries among those whose nearest neighbor is a wrong species ----

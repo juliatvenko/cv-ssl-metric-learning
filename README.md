@@ -10,10 +10,10 @@ compares the result with the logged number. `results.json` is not changed.
 
 All commands are run from the main folder of the repository.
 
-First download the checkpoints (see [Checkpoints](#checkpoints)) and the data (`python src/prep_data.py`). Then run:
+First download the checkpoints (see [Checkpoints](#checkpoints)) and the data (`python -m src.dataset.prep_data`). Then run:
 
 ```bash
-python src/make_report.py --recompute
+python -m src.report.make_report --recompute
 ```
 
 It prints one line per run (`ok` or `DIFFERENT`) and writes `tables/main_table.md`.
@@ -27,7 +27,7 @@ pip install -r requirements.txt
 ```
 
 ```bash
-python src/prep_data.py
+python -m src.dataset.prep_data
 ```
 
 `prep_data.py` downloads CUB (1.1 GB) into `data/` and builds the 256 px image cache (2.3 GB). To use another folder,
@@ -44,22 +44,22 @@ after a stop. To train again, first move `checkpoints/`, `logs/`, `results.json`
 
 | Step | Command | Time on M4 Pro |
 | :-- | :-- | :-- |
-| E0: B0 and B2 | `python src/run_baselines.py` | a few minutes |
+| E0: B0 and B2 | `python -m src.e0_baselines.run_baselines` | a few minutes |
 | E1: lr 1e-4 | `./scripts/run_e1.sh` | 2.6 h |
 | E1: lr 1e-5 | `./scripts/run_e1_lowlr.sh` | 3.7 h |
 | E1: frozen BN, crop+flip | `./scripts/run_e1_fbn.sh` | 4.9 h |
-| E1: probe at epoch 100 | `python src/make_report.py --e1_probe` | a few minutes |
-| E1: test at epoch 100 | `python src/eval_ssl_final.py` | 1 min |
-| B1, tuning, E2, E3 | `python src/run_metric.py all --ssl_ckpt checkpoints/vicreg_lr1e-5_last.pt --ssl_name ssl:vicreg` | 4.8 h |
+| E1: probe at epoch 100 | `python -m src.report.make_report --e1_probe` | a few minutes |
+| E1: test at epoch 100 | `python -m src.e1_ssl.eval_ssl_final` | 1 min |
+| B1, tuning, E2, E3 | `python -m src.e2_e3_metric.run_metric all --ssl_ckpt checkpoints/vicreg_lr1e-5_last.pt --ssl_name ssl:vicreg` | 4.8 h |
 | E2: triplet, semi-hard mining | `./scripts/run_triplet_sh.sh pilot`, then `./scripts/run_triplet_sh.sh` | 1.8 h |
-| E2: collapse check | `python src/check_collapse.py` | 1 min |
-| E4 | `python src/e4_ann.py --ckpt checkpoints/metric/E2_proxy_anchor_ssl_s2.pt` | a few minutes |
-| Data checks | `python src/check_data.py` | 15 s |
-| E4: share of own copies | `python src/e4_check.py --ckpt checkpoints/metric/E2_proxy_anchor_ssl_s2.pt` | 1 min |
-| E5: t-SNE, failures | `python src/e5_analysis.py --ssl_ckpt checkpoints/vicreg_lr1e-5_last.pt --best_ckpt checkpoints/metric/E2_proxy_anchor_ssl_s2.pt` | a few minutes |
+| E2: collapse check | `python -m src.e2_e3_metric.check_collapse` | 1 min |
+| E4 | `python -m src.e4_search.e4_ann --ckpt checkpoints/metric/E2_proxy_anchor_ssl_s2.pt` | a few minutes |
+| Data checks | `python -m src.dataset.check_data` | 15 s |
+| E4: share of own copies | `python -m src.e4_search.e4_check --ckpt checkpoints/metric/E2_proxy_anchor_ssl_s2.pt` | 1 min |
+| E5: t-SNE, failures | `python -m src.e5_analysis.e5_analysis --ssl_ckpt checkpoints/vicreg_lr1e-5_last.pt --best_ckpt checkpoints/metric/E2_proxy_anchor_ssl_s2.pt` | a few minutes |
 | E5: own question | `./scripts/run_e53.sh` | 0.9 h |
-| Bonus: DINOv2 | `python src/dinov2_open.py` | a few minutes |
-| Tables and plots | `python src/make_report.py` | seconds |
+| Bonus: DINOv2 | `python -m src.bonus_dinov2.dinov2_open` | a few minutes |
+| Tables and plots | `python -m src.report.make_report` | seconds |
 
 - The `.sh` files use the Python in `~/miniconda3/envs/cv-hw4/bin`. Change that path if your environment is elsewhere.
 - `dinov2_open.py` reads DINOv2 from the local `torch.hub` folder and does not download it. Get it once with
@@ -68,7 +68,7 @@ after a stop. To train again, first move `checkpoints/`, `logs/`, `results.json`
 ## Tables of the report
 
 ```bash
-python report/make_tables.py
+python -m src.report.make_tables
 ```
 
 `make_tables.py` writes all tables of the report from the logs. No table is typed by hand.
@@ -77,7 +77,7 @@ python report/make_tables.py
 
 | Path | Content |
 | :-- | :-- |
-| `report/` | `make_tables.py` and the tables of the report (LaTeX); the report itself is submitted separately |
+| `report/` | the tables of the report (LaTeX); the report itself is submitted separately |
 | `results.json` | every scored run |
 | `compute_log.csv` | minutes and device of every run |
 | `src/` | all Python code, see below |
@@ -87,23 +87,26 @@ python report/make_tables.py
 | `course/` | the assignment and the starter notebook |
 | `checkpoints/`, `data/` | not in the repository, see [Checkpoints](#checkpoints) and [Setup](#setup) |
 
-Code in `src/`:
+Code in `src/`, in the order of the experiments:
 
-| Step | File | Content |
+| Folder | File | Content |
 | :-- | :-- | :-- |
-| Shared | `retrieval_eval.py` | course file: splits and metrics, not modified |
+| `core/` | `retrieval_eval.py` | course file: splits and metrics, not modified |
 | | `common.py` | data, augmentations, checkpoints, linear probe (from the starter notebook) |
-| Data | `prep_data.py`, `check_data.py` | download and image cache; leaks between splits, labels, pictures of real batches |
-| E0 | `run_baselines.py` | B0 and B2 |
-| E1 | `train_ssl.py` | SimCLR and VICReg |
+| `dataset/` | `prep_data.py` | download and image cache |
+| | `check_data.py` | leaks between splits, labels, pictures of real batches |
+| `e0_baselines/` | `run_baselines.py` | B0 and B2 |
+| `e1_ssl/` | `train_ssl.py` | SimCLR and VICReg |
 | | `eval_ssl_final.py` | test score of the epoch-100 SSL models |
-| E2, E3 | `train_metric.py` | one supervised run: cross-entropy, triplet, Proxy-Anchor |
+| `e2_e3_metric/` | `train_metric.py` | one supervised run: cross-entropy, triplet, Proxy-Anchor |
 | | `run_metric.py` | the B1, tuning, E2 and E3 schedule |
 | | `check_collapse.py` | collapse check on val |
-| E4 | `e4_ann.py`, `e4_check.py` | HNSW against exact search; share of own copies in the top 10 |
-| E5 | `e5_analysis.py`, `e5_tsne.py` | t-SNE and failure cases |
-| Bonus | `dinov2_open.py` | frozen DINOv2 features |
-| Report | `make_report.py` | main table and plots, and `--recompute` |
+| `e4_search/` | `e4_ann.py` | HNSW against exact search |
+| | `e4_check.py` | share of own copies in the top 10 |
+| `e5_analysis/` | `e5_analysis.py`, `e5_tsne.py` | t-SNE and failure cases |
+| `bonus_dinov2/` | `dinov2_open.py` | frozen DINOv2 features |
+| `report/` | `make_report.py` | main table and plots, and `--recompute` |
+| | `make_tables.py` | LaTeX tables of the report |
 
 ## Checkpoints
 

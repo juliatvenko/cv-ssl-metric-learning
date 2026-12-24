@@ -24,10 +24,10 @@ from torch.utils.data import DataLoader, Dataset
 from torchvision.models import ResNet18_Weights, resnet18
 from torchvision.transforms import v2
 
-from retrieval_eval import (collapse_stats, download_cub, load_cub_images, load_cub_index,  # noqa: F401
+from src.core.retrieval_eval import (collapse_stats, download_cub, load_cub_images, load_cub_index,  # noqa: F401
                             make_splits, retrieval_metrics, save_result)
 
-HW_DIR = Path(__file__).resolve().parent.parent   # the project folder, one level above src/
+HW_DIR = Path(__file__).resolve().parents[2]   # the main folder of the project
 DATA_ROOT = Path(os.environ.get("DATA_ROOT", HW_DIR / "data"))
 RESULTS_PATH = HW_DIR / "results.json"
 COMPUTE_LOG_PATH = HW_DIR / "compute_log.csv"

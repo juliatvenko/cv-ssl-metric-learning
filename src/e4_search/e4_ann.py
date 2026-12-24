@@ -1,6 +1,6 @@
 """E4: exact versus approximate search in a catalog of about 200,000 vectors.
 
-  python src/e4_ann.py --ckpt checkpoints/metric/<best run>.pt
+  python -m src.e4_search.e4_ann --ckpt checkpoints/metric/<best run>.pt
 
 make_synthetic_catalog and benchmark_index are copied from the starter notebook without changes.
 Index: IndexHNSWFlat (M = 32, efConstruction = 200), inner product on unit vectors = cosine similarity.
@@ -18,8 +18,8 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
-from common import HW_DIR, CachedImages, embed, eval_tf, load_backbone, load_index_and_splits
-from retrieval_eval import l2_normalize
+from src.core.common import HW_DIR, CachedImages, embed, eval_tf, load_backbone, load_index_and_splits
+from src.core.retrieval_eval import l2_normalize
 
 
 def make_synthetic_catalog(emb, n_total, noise, seed=0):

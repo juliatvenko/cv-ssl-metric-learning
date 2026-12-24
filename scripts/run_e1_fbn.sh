@@ -9,8 +9,8 @@ export PATH="$HOME/miniconda3/envs/cv-hw4/bin:$PATH"   # use the cv-hw4 Python e
 mkdir -p logs
 caffeinate -is sh -c '
   C="--epochs 100 --batch_size 128 --lr_backbone 1e-5 --freeze_bn"
-  python src/train_ssl.py --method simclr $C --run_name simclr_fbn &&
-  python src/train_ssl.py --method vicreg $C --run_name vicreg_fbn &&
-  python src/train_ssl.py --method simclr $C --aug crop_flip --run_name simclr_fbn_cropflip &&
-  python src/train_ssl.py --method vicreg $C --aug crop_flip --run_name vicreg_fbn_cropflip
+  python -m src.e1_ssl.train_ssl --method simclr $C --run_name simclr_fbn &&
+  python -m src.e1_ssl.train_ssl --method vicreg $C --run_name vicreg_fbn &&
+  python -m src.e1_ssl.train_ssl --method simclr $C --aug crop_flip --run_name simclr_fbn_cropflip &&
+  python -m src.e1_ssl.train_ssl --method vicreg $C --aug crop_flip --run_name vicreg_fbn_cropflip
 ' 2>&1 | tee -a logs/e1_fbn_night.log
