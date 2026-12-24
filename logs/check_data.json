@@ -1,0 +1,82 @@
+{
+  "species": {
+    "ssl": [
+      0,
+      99,
+      5864
+    ],
+    "ssl_transductive": [
+      0,
+      199,
+      11788
+    ],
+    "metric_train": [
+      0,
+      79,
+      4672
+    ],
+    "val": [
+      80,
+      99,
+      1192
+    ],
+    "test": [
+      100,
+      199,
+      5924
+    ],
+    "probe_train": [
+      0,
+      99,
+      3000
+    ],
+    "probe_test": [
+      0,
+      99,
+      2864
+    ]
+  },
+  "shared_images": {
+    "metric_train/val": 0,
+    "metric_train/test": 0,
+    "val/test": 0,
+    "ssl/test": 0,
+    "ssl/val": 1192,
+    "probe_train/probe_test": 0
+  },
+  "10%_inside_metric_train": true,
+  "wrong_labels": 0,
+  "duplicates ssl/test": {
+    "identical": 0,
+    "nearly": 1,
+    "examples": [
+      [
+        "022.Chuck_will_Widow/Chuck_Will_Widow_0042_796983.jpg",
+        "105.Whip_poor_Will/Whip_Poor_Will_0002_796427.jpg"
+      ]
+    ]
+  },
+  "duplicates metric_train/val": {
+    "identical": 0,
+    "nearly": 0,
+    "examples": []
+  },
+  "duplicates probe_train/probe_test": {
+    "identical": 0,
+    "nearly": 1,
+    "examples": [
+      [
+        "026.Bronzed_Cowbird/Bronzed_Cowbird_0074_24045.jpg",
+        "026.Bronzed_Cowbird/Bronzed_Cowbird_0025_796213.jpg"
+      ]
+    ]
+  },
+  "PK_batch": {
+    "species": 16,
+    "images_per_species": [
+      8
+    ]
+  },
+  "metric_ignores_length": true,
+  "triplet_ignores_length": true
+}

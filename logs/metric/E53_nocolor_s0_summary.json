@@ -1,0 +1,45 @@
+{
+  "run": "E53_nocolor_s0",
+  "loss": "proxy_anchor",
+  "init": "ssl:vicreg_fbn_cropflip",
+  "label_fraction": 1.0,
+  "seed": 0,
+  "best_val": {
+    "epoch": 30,
+    "R@1": 0.8984899328859061,
+    "R@2": 0.9370805369127517,
+    "R@4": 0.964765100671141,
+    "R@8": 0.9832214765100671,
+    "mAP@R": 0.525043699307827
+  },
+  "gpu_minutes": 9.27382028500239,
+  "checkpoint": "E53_nocolor_s0.pt",
+  "config": {
+    "loss": "proxy_anchor",
+    "init": "checkpoints/vicreg_fbn_cropflip_last.pt",
+    "init_name": "ssl:vicreg_fbn_cropflip",
+    "run_name": "E53_nocolor_s0",
+    "label_fraction": 1.0,
+    "epochs": 30,
+    "steps_per_epoch": 0,
+    "P": 16,
+    "K": 8,
+    "embed_dim": 512,
+    "lr_backbone": 3e-05,
+    "lr_head": 0.001,
+    "weight_decay": 0.0001,
+    "margin": 0.1,
+    "alpha": 32.0,
+    "freeze_bn": false,
+    "eval_every": 2,
+    "seed": 0,
+    "no_test": false
+  },
+  "test": {
+    "R@1": 0.5265023632680621,
+    "R@2": 0.6531060094530723,
+    "R@4": 0.7694125590817016,
+    "R@8": 0.8524645509790681,
+    "mAP@R": 0.16532199423885574
+  }
+}

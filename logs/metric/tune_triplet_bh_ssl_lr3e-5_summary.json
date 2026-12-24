@@ -1,0 +1,38 @@
+{
+  "run": "tune_triplet_bh_ssl_lr3e-5",
+  "loss": "triplet_bh",
+  "init": "ssl:vicreg",
+  "label_fraction": 1.0,
+  "seed": 0,
+  "best_val": {
+    "epoch": 30,
+    "R@1": 0.8741610738255033,
+    "R@2": 0.9320469798657718,
+    "R@4": 0.962248322147651,
+    "R@8": 0.9798657718120806,
+    "mAP@R": 0.44058731341908286
+  },
+  "gpu_minutes": 9.04087690114975,
+  "checkpoint": "tune_triplet_bh_ssl_lr3e-5.pt",
+  "config": {
+    "loss": "triplet_bh",
+    "init": "checkpoints/vicreg_lr1e-5_last.pt",
+    "init_name": "ssl:vicreg",
+    "run_name": "tune_triplet_bh_ssl_lr3e-5",
+    "label_fraction": 1.0,
+    "epochs": 30,
+    "steps_per_epoch": 0,
+    "P": 16,
+    "K": 8,
+    "embed_dim": 512,
+    "lr_backbone": 3e-05,
+    "lr_head": 0.001,
+    "weight_decay": 0.0001,
+    "margin": 0.2,
+    "alpha": 32.0,
+    "freeze_bn": false,
+    "eval_every": 2,
+    "seed": 0,
+    "no_test": true
+  }
+}

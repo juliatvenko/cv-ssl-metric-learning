@@ -1,0 +1,87 @@
+run_name,purpose,gpu,minutes,time
+simclr,"E1 SSL simclr, 100 epochs",Apple M4 Pro (mps),76.072,2026-12-21 04:22
+simclr_final_eval,E1 linear probe + test retrieval,Apple M4 Pro (mps),0.360,2026-12-21 04:23
+vicreg,"E1 SSL vicreg, 100 epochs",Apple M4 Pro (mps),77.273,2026-12-21 05:40
+vicreg_final_eval,E1 linear probe + test retrieval,Apple M4 Pro (mps),0.368,2026-12-21 05:41
+simclr_lr1e-5,"E1 SSL simclr, 100 epochs",Apple M4 Pro (mps),138.704,2026-12-21 23:15
+simclr_lr1e-5_final_eval,E1 linear probe + test retrieval,Apple M4 Pro (mps),0.394,2026-12-21 23:16
+vicreg_lr1e-5,"E1 SSL vicreg, 100 epochs",Apple M4 Pro (mps),81.456,2026-12-22 00:37
+vicreg_lr1e-5_final_eval,E1 linear probe + test retrieval,Apple M4 Pro (mps),0.380,2026-12-22 00:38
+diag_bn_only,"E1 SSL simclr, 5 epochs",Apple M4 Pro (mps),4.088,2026-12-22 01:56
+diag_bn_cropflip,"E1 SSL simclr, 1 epochs",Apple M4 Pro (mps),0.907,2026-12-22 01:58
+diag_bn_cropflip_fbn,"E1 SSL simclr, 1 epochs",Apple M4 Pro (mps),0.891,2026-12-22 01:59
+simclr_fbn,"E1 SSL simclr, 100 epochs",Apple M4 Pro (mps),74.479,2026-12-22 03:49
+simclr_fbn_final_eval,E1 linear probe + test retrieval,Apple M4 Pro (mps),0.394,2026-12-22 03:50
+vicreg_fbn,"E1 SSL vicreg, 100 epochs",Apple M4 Pro (mps),75.549,2026-12-22 05:05
+vicreg_fbn_final_eval,E1 linear probe + test retrieval,Apple M4 Pro (mps),0.398,2026-12-22 05:06
+simclr_fbn_cropflip,"E1 SSL simclr, 100 epochs",Apple M4 Pro (mps),71.743,2026-12-22 06:17
+simclr_fbn_cropflip_final_eval,E1 linear probe + test retrieval,Apple M4 Pro (mps),0.395,2026-12-22 06:18
+vicreg_fbn_cropflip,"E1 SSL vicreg, 100 epochs",Apple M4 Pro (mps),72.675,2026-12-22 07:30
+vicreg_fbn_cropflip_final_eval,E1 linear probe + test retrieval,Apple M4 Pro (mps),0.398,2026-12-22 07:31
+E1_simclr_lr1e-5_ep100_frozen,"E1 test retrieval, epoch 100",Apple M4 Pro (mps),0.187,2026-12-22 13:24
+E1_vicreg_lr1e-5_ep100_frozen,"E1 test retrieval, epoch 100",Apple M4 Pro (mps),0.150,2026-12-22 13:24
+smoke_triplet_bh,"triplet_bh, init ssl:vicreg, labels 1.0, tuning on val",Apple M4 Pro (mps),0.731,2026-12-22 13:25
+smoke_proxy_anchor,"proxy_anchor, init ssl:vicreg, labels 1.0, tuning on val",Apple M4 Pro (mps),0.697,2026-12-22 13:25
+B1_supervised_ce,"ce, init imagenet, labels 1.0",Apple M4 Pro (mps),8.732,2026-12-22 13:39
+tune_triplet_bh_imagenet_lr3e-5,"triplet_bh, init imagenet, labels 1.0, tuning on val",Apple M4 Pro (mps),9.050,2026-12-22 13:48
+tune_triplet_bh_imagenet_lr1e-4,"triplet_bh, init imagenet, labels 1.0, tuning on val",Apple M4 Pro (mps),9.084,2026-12-22 13:57
+tune_triplet_bh_imagenet_lr3e-4,"triplet_bh, init imagenet, labels 1.0, tuning on val",Apple M4 Pro (mps),8.968,2026-12-22 14:06
+tune_triplet_bh_ssl_lr3e-5,"triplet_bh, init ssl:vicreg, labels 1.0, tuning on val",Apple M4 Pro (mps),9.041,2026-12-22 14:15
+tune_triplet_bh_ssl_lr1e-4,"triplet_bh, init ssl:vicreg, labels 1.0, tuning on val",Apple M4 Pro (mps),9.218,2026-12-22 14:24
+tune_triplet_bh_ssl_lr3e-4,"triplet_bh, init ssl:vicreg, labels 1.0, tuning on val",Apple M4 Pro (mps),9.204,2026-12-22 14:34
+tune_proxy_anchor_imagenet_lr3e-5,"proxy_anchor, init imagenet, labels 1.0, tuning on val",Apple M4 Pro (mps),9.206,2026-12-22 14:43
+tune_proxy_anchor_imagenet_lr1e-4,"proxy_anchor, init imagenet, labels 1.0, tuning on val",Apple M4 Pro (mps),9.084,2026-12-22 14:52
+tune_proxy_anchor_imagenet_lr3e-4,"proxy_anchor, init imagenet, labels 1.0, tuning on val",Apple M4 Pro (mps),8.999,2026-12-22 15:01
+tune_proxy_anchor_ssl_lr3e-5,"proxy_anchor, init ssl:vicreg, labels 1.0, tuning on val",Apple M4 Pro (mps),8.943,2026-12-22 15:10
+tune_proxy_anchor_ssl_lr1e-4,"proxy_anchor, init ssl:vicreg, labels 1.0, tuning on val",Apple M4 Pro (mps),8.916,2026-12-22 15:19
+tune_proxy_anchor_ssl_lr3e-4,"proxy_anchor, init ssl:vicreg, labels 1.0, tuning on val",Apple M4 Pro (mps),8.946,2026-12-22 15:28
+E2_triplet_bh_imagenet_s0,"triplet_bh, init imagenet, labels 1.0",Apple M4 Pro (mps),9.047,2026-12-22 15:37
+E2_triplet_bh_ssl_s0,"triplet_bh, init ssl:vicreg, labels 1.0",Apple M4 Pro (mps),9.278,2026-12-22 15:47
+E2_proxy_anchor_imagenet_s0,"proxy_anchor, init imagenet, labels 1.0",Apple M4 Pro (mps),9.258,2026-12-22 15:56
+E2_proxy_anchor_ssl_s0,"proxy_anchor, init ssl:vicreg, labels 1.0",Apple M4 Pro (mps),9.402,2026-12-22 16:06
+E2_triplet_bh_imagenet_s1,"triplet_bh, init imagenet, labels 1.0",Apple M4 Pro (mps),9.268,2026-12-22 16:15
+E2_triplet_bh_ssl_s1,"triplet_bh, init ssl:vicreg, labels 1.0",Apple M4 Pro (mps),9.181,2026-12-22 16:25
+E2_proxy_anchor_imagenet_s1,"proxy_anchor, init imagenet, labels 1.0",Apple M4 Pro (mps),9.116,2026-12-22 16:34
+E2_proxy_anchor_ssl_s1,"proxy_anchor, init ssl:vicreg, labels 1.0",Apple M4 Pro (mps),9.303,2026-12-22 16:43
+E2_triplet_bh_imagenet_s2,"triplet_bh, init imagenet, labels 1.0",Apple M4 Pro (mps),9.323,2026-12-22 16:53
+E2_triplet_bh_ssl_s2,"triplet_bh, init ssl:vicreg, labels 1.0",Apple M4 Pro (mps),9.418,2026-12-22 17:03
+E2_proxy_anchor_imagenet_s2,"proxy_anchor, init imagenet, labels 1.0",Apple M4 Pro (mps),9.500,2026-12-22 17:12
+E2_proxy_anchor_ssl_s2,"proxy_anchor, init ssl:vicreg, labels 1.0",Apple M4 Pro (mps),9.484,2026-12-22 17:22
+E3_proxy_anchor_imagenet_f0.1_s0,"proxy_anchor, init imagenet, labels 0.1",Apple M4 Pro (mps),9.341,2026-12-22 17:32
+E3_proxy_anchor_ssl_f0.1_s0,"proxy_anchor, init ssl:vicreg, labels 0.1",Apple M4 Pro (mps),9.446,2026-12-22 17:41
+E3_proxy_anchor_imagenet_f0.1_s1,"proxy_anchor, init imagenet, labels 0.1",Apple M4 Pro (mps),9.564,2026-12-22 17:51
+E3_proxy_anchor_ssl_f0.1_s1,"proxy_anchor, init ssl:vicreg, labels 0.1",Apple M4 Pro (mps),9.284,2026-12-22 18:01
+E3_proxy_anchor_imagenet_f0.1_s2,"proxy_anchor, init imagenet, labels 0.1",Apple M4 Pro (mps),9.196,2026-12-22 18:10
+E3_proxy_anchor_ssl_f0.1_s2,"proxy_anchor, init ssl:vicreg, labels 0.1",Apple M4 Pro (mps),9.523,2026-12-22 18:20
+E53_color_s0,"proxy_anchor, init ssl:vicreg_fbn, labels 1.0",Apple M4 Pro (mps),9.283,2026-12-22 20:56
+E53_nocolor_s0,"proxy_anchor, init ssl:vicreg_fbn_cropflip, labels 1.0",Apple M4 Pro (mps),9.274,2026-12-22 21:06
+E53_color_s1,"proxy_anchor, init ssl:vicreg_fbn, labels 1.0",Apple M4 Pro (mps),9.130,2026-12-22 21:15
+E53_nocolor_s1,"proxy_anchor, init ssl:vicreg_fbn_cropflip, labels 1.0",Apple M4 Pro (mps),9.144,2026-12-22 21:25
+E53_color_s2,"proxy_anchor, init ssl:vicreg_fbn, labels 1.0",Apple M4 Pro (mps),9.071,2026-12-22 21:34
+E53_nocolor_s2,"proxy_anchor, init ssl:vicreg_fbn_cropflip, labels 1.0",Apple M4 Pro (mps),9.211,2026-12-22 21:43
+open_features_resnet18_imagenet,bonus: embed all images,Apple M4 Pro (mps),0.368,2026-12-22 21:52
+OPEN_resnet18_imagenet_head_f1.0_s0,bonus: Proxy-Anchor head on frozen features,Apple M4 Pro (mps),0.020,2026-12-22 21:52
+OPEN_resnet18_imagenet_head_f1.0_s1,bonus: Proxy-Anchor head on frozen features,Apple M4 Pro (mps),0.020,2026-12-22 21:52
+OPEN_resnet18_imagenet_head_f1.0_s2,bonus: Proxy-Anchor head on frozen features,Apple M4 Pro (mps),0.021,2026-12-22 21:52
+OPEN_resnet18_imagenet_head_f0.1_s0,bonus: Proxy-Anchor head on frozen features,Apple M4 Pro (mps),0.020,2026-12-22 21:52
+OPEN_resnet18_imagenet_head_f0.1_s1,bonus: Proxy-Anchor head on frozen features,Apple M4 Pro (mps),0.020,2026-12-22 21:52
+OPEN_resnet18_imagenet_head_f0.1_s2,bonus: Proxy-Anchor head on frozen features,Apple M4 Pro (mps),0.020,2026-12-22 21:53
+open_features_dinov2_vits14,bonus: embed all images,Apple M4 Pro (mps),0.959,2026-12-22 21:54
+OPEN_dinov2_vits14_head_f1.0_s0,bonus: Proxy-Anchor head on frozen features,Apple M4 Pro (mps),0.021,2026-12-22 21:54
+OPEN_dinov2_vits14_head_f1.0_s1,bonus: Proxy-Anchor head on frozen features,Apple M4 Pro (mps),0.022,2026-12-22 21:54
+OPEN_dinov2_vits14_head_f1.0_s2,bonus: Proxy-Anchor head on frozen features,Apple M4 Pro (mps),0.022,2026-12-22 21:54
+OPEN_dinov2_vits14_head_f0.1_s0,bonus: Proxy-Anchor head on frozen features,Apple M4 Pro (mps),0.021,2026-12-22 21:54
+OPEN_dinov2_vits14_head_f0.1_s1,bonus: Proxy-Anchor head on frozen features,Apple M4 Pro (mps),0.023,2026-12-22 21:54
+OPEN_dinov2_vits14_head_f0.1_s2,bonus: Proxy-Anchor head on frozen features,Apple M4 Pro (mps),0.022,2026-12-22 21:54
+tune_triplet_sh_imagenet_lr3e-5,"triplet_sh, init imagenet, labels 1.0, tuning on val",Apple M4 Pro (mps),9.160,2026-12-23 04:03
+tune_triplet_sh_imagenet_lr1e-4,"triplet_sh, init imagenet, labels 1.0, tuning on val",Apple M4 Pro (mps),9.302,2026-12-23 04:12
+tune_triplet_sh_imagenet_lr3e-4,"triplet_sh, init imagenet, labels 1.0, tuning on val",Apple M4 Pro (mps),9.097,2026-12-23 04:21
+tune_triplet_sh_ssl_lr3e-5,"triplet_sh, init ssl:vicreg, labels 1.0, tuning on val",Apple M4 Pro (mps),9.113,2026-12-23 04:31
+tune_triplet_sh_ssl_lr1e-4,"triplet_sh, init ssl:vicreg, labels 1.0, tuning on val",Apple M4 Pro (mps),9.099,2026-12-23 04:40
+tune_triplet_sh_ssl_lr3e-4,"triplet_sh, init ssl:vicreg, labels 1.0, tuning on val",Apple M4 Pro (mps),8.816,2026-12-23 04:49
+E2_triplet_sh_imagenet_s0,"triplet_sh, init imagenet, labels 1.0",Apple M4 Pro (mps),8.845,2026-12-23 04:57
+E2_triplet_sh_ssl_s0,"triplet_sh, init ssl:vicreg, labels 1.0",Apple M4 Pro (mps),8.829,2026-12-23 05:07
+E2_triplet_sh_imagenet_s1,"triplet_sh, init imagenet, labels 1.0",Apple M4 Pro (mps),8.848,2026-12-23 05:16
+E2_triplet_sh_ssl_s1,"triplet_sh, init ssl:vicreg, labels 1.0",Apple M4 Pro (mps),8.829,2026-12-23 05:25
+E2_triplet_sh_imagenet_s2,"triplet_sh, init imagenet, labels 1.0",Apple M4 Pro (mps),8.848,2026-12-23 05:34
+E2_triplet_sh_ssl_s2,"triplet_sh, init ssl:vicreg, labels 1.0",Apple M4 Pro (mps),8.840,2026-12-23 05:43

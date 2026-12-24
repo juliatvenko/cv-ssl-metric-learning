@@ -1,0 +1,8 @@
+data/
+checkpoints/
+drive_upload/
+__pycache__/
+.DS_Store
+.claude/
+report/report.pdf
+report/report.tex

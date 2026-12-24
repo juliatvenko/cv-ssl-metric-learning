@@ -1,0 +1,14 @@
+\begin{tabular}{lllrrrr}
+\toprule
+Model & Training & Labels & R@1 & mAP@R & Train min & ms/image \\ \midrule
+ResNet-18 & none & 0\% & 0.489 & 0.1168 & 0 & 0.92 \\
+ResNet-18 & head & 100\% & 0.489 $\pm$ 0.002 & 0.1382 $\pm$ 0.0008 & 0.02 & 0.92 \\
+ResNet-18 & head & 10\% & 0.476 $\pm$ 0.003 & 0.1260 $\pm$ 0.0005 & 0.02 & 0.92 \\
+ResNet-18 & full & 100\% & 0.538 $\pm$ 0.010 & 0.1683 $\pm$ 0.0030 & 9.29 & 0.92 \\
+ResNet-18 & full & 10\% & 0.452 $\pm$ 0.008 & 0.1138 $\pm$ 0.0039 & 9.37 & 0.92 \\
+\midrule
+DINOv2 ViT-S/14 & none & 0\% & 0.857 & 0.4785 & 0 & 3.34 \\
+DINOv2 ViT-S/14 & head & 100\% & 0.844 $\pm$ 0.002 & 0.4781 $\pm$ 0.0049 & 0.02 & 3.34 \\
+DINOv2 ViT-S/14 & head & 10\% & 0.831 $\pm$ 0.004 & 0.4668 $\pm$ 0.0017 & 0.02 & 3.34 \\
+\bottomrule
+\end{tabular}

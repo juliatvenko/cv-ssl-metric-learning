@@ -1,0 +1,50 @@
+{
+  "simclr": {
+    "epoch": 100,
+    "val_mAP@R": 0.2534228266000824,
+    "probe_acc": 0.5387569665908813,
+    "probe_train_acc": 1.0
+  },
+  "simclr_lr1e-5": {
+    "epoch": 100,
+    "val_mAP@R": 0.27335409093650725,
+    "probe_acc": 0.6208100318908691,
+    "probe_train_acc": 1.0
+  },
+  "simclr_fbn": {
+    "epoch": 100,
+    "val_mAP@R": 0.24687750389157911,
+    "probe_acc": 0.5918295979499817,
+    "probe_train_acc": 1.0
+  },
+  "simclr_fbn_cropflip": {
+    "epoch": 100,
+    "val_mAP@R": 0.185083780709552,
+    "probe_acc": 0.575419008731842,
+    "probe_train_acc": 1.0
+  },
+  "vicreg": {
+    "epoch": 100,
+    "val_mAP@R": 0.31103300483862406,
+    "probe_acc": 0.5534217953681946,
+    "probe_train_acc": 1.0
+  },
+  "vicreg_lr1e-5": {
+    "epoch": 100,
+    "val_mAP@R": 0.30970420766843576,
+    "probe_acc": 0.6316340565681458,
+    "probe_train_acc": 1.0
+  },
+  "vicreg_fbn": {
+    "epoch": 100,
+    "val_mAP@R": 0.2789847915996542,
+    "probe_acc": 0.6075419187545776,
+    "probe_train_acc": 1.0
+  },
+  "vicreg_fbn_cropflip": {
+    "epoch": 100,
+    "val_mAP@R": 0.23052443394418906,
+    "probe_acc": 0.6134776473045349,
+    "probe_train_acc": 1.0
+  }
+}

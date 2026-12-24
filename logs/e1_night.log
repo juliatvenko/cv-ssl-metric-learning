@@ -1,0 +1,280 @@
+run=simclr device=Apple M4 Pro (mps) ssl images=5864 steps/epoch=45 config={'method': 'simclr', 'epochs': 100, 'batch_size': 128, 'lr_backbone': 0.0001, 'lr_head': 0.001, 'weight_decay': 0.0001, 'warmup_epochs': 5, 'temperature': 0.2, 'proj_hidden': 2048, 'proj_out': 128, 'aug': 'default', 'amp': False, 'monitor_every': 5, 'seed': 0, 'run_name': None, 'smoke': False}
+epoch 0  val mAP@R 0.4372  R@1 0.8792  proj_std 0.0495
+epoch 1/100  loss 3.2536  275 img/s  50 s  mem 8.56 GB
+epoch 2/100  loss 2.4218  274 img/s  43 s  mem 8.56 GB
+epoch 3/100  loss 2.1348  273 img/s  43 s  mem 8.56 GB
+epoch 4/100  loss 1.9755  275 img/s  43 s  mem 8.56 GB
+epoch 5/100  loss 1.8718  275 img/s  43 s  mem 8.56 GB  val mAP@R 0.2772  R@1 0.7525  proj_std 0.0851
+epoch 6/100  loss 1.7846  268 img/s  44 s  mem 10.09 GB
+epoch 7/100  loss 1.7265  267 img/s  44 s  mem 10.09 GB
+epoch 8/100  loss 1.6931  261 img/s  47 s  mem 10.09 GB
+epoch 9/100  loss 1.6694  262 img/s  45 s  mem 10.09 GB
+epoch 10/100  loss 1.6313  259 img/s  46 s  mem 10.09 GB  val mAP@R 0.2471  R@1 0.7156  proj_std 0.0858
+epoch 11/100  loss 1.6268  261 img/s  45 s  mem 10.09 GB
+epoch 12/100  loss 1.5990  262 img/s  45 s  mem 10.09 GB
+epoch 13/100  loss 1.5802  250 img/s  47 s  mem 10.09 GB
+epoch 14/100  loss 1.5650  227 img/s  52 s  mem 10.09 GB
+epoch 15/100  loss 1.5481  266 img/s  45 s  mem 10.09 GB  val mAP@R 0.2464  R@1 0.6879  proj_std 0.0865
+epoch 16/100  loss 1.5446  264 img/s  45 s  mem 10.09 GB
+epoch 17/100  loss 1.5261  266 img/s  45 s  mem 10.09 GB
+epoch 18/100  loss 1.5267  266 img/s  44 s  mem 10.09 GB
+epoch 19/100  loss 1.5159  266 img/s  44 s  mem 10.09 GB
+epoch 20/100  loss 1.5008  266 img/s  44 s  mem 10.09 GB  val mAP@R 0.2383  R@1 0.6669  proj_std 0.0865
+epoch 21/100  loss 1.4971  264 img/s  45 s  mem 10.09 GB
+epoch 22/100  loss 1.4953  265 img/s  45 s  mem 10.09 GB
+epoch 23/100  loss 1.4913  261 img/s  45 s  mem 10.09 GB
+epoch 24/100  loss 1.4846  262 img/s  45 s  mem 10.09 GB
+epoch 25/100  loss 1.4825  263 img/s  45 s  mem 10.09 GB  val mAP@R 0.2437  R@1 0.6804  proj_std 0.0857
+epoch 26/100  loss 1.4674  262 img/s  45 s  mem 10.09 GB
+epoch 27/100  loss 1.4592  262 img/s  45 s  mem 10.09 GB
+epoch 28/100  loss 1.4599  263 img/s  45 s  mem 10.09 GB
+epoch 29/100  loss 1.4445  262 img/s  45 s  mem 10.09 GB
+epoch 30/100  loss 1.4520  260 img/s  45 s  mem 10.09 GB  val mAP@R 0.2395  R@1 0.6737  proj_std 0.0859
+epoch 31/100  loss 1.4318  261 img/s  46 s  mem 10.09 GB
+epoch 32/100  loss 1.4393  263 img/s  45 s  mem 10.09 GB
+epoch 33/100  loss 1.4290  262 img/s  45 s  mem 10.09 GB
+epoch 34/100  loss 1.4224  264 img/s  45 s  mem 10.09 GB
+epoch 35/100  loss 1.4273  264 img/s  45 s  mem 10.09 GB  val mAP@R 0.2433  R@1 0.6737  proj_std 0.0861
+epoch 36/100  loss 1.4213  261 img/s  45 s  mem 10.09 GB
+epoch 37/100  loss 1.4184  261 img/s  45 s  mem 10.09 GB
+epoch 38/100  loss 1.4094  263 img/s  45 s  mem 10.09 GB
+epoch 39/100  loss 1.4029  263 img/s  45 s  mem 10.09 GB
+epoch 40/100  loss 1.4096  263 img/s  45 s  mem 10.09 GB  val mAP@R 0.2451  R@1 0.6686  proj_std 0.0862
+epoch 41/100  loss 1.3960  264 img/s  45 s  mem 10.09 GB
+epoch 42/100  loss 1.3972  262 img/s  45 s  mem 10.09 GB
+epoch 43/100  loss 1.3888  263 img/s  45 s  mem 10.09 GB
+epoch 44/100  loss 1.3901  264 img/s  45 s  mem 10.09 GB
+epoch 45/100  loss 1.3813  263 img/s  45 s  mem 10.09 GB  val mAP@R 0.2461  R@1 0.6779  proj_std 0.0862
+epoch 46/100  loss 1.3816  262 img/s  45 s  mem 10.09 GB
+epoch 47/100  loss 1.3859  264 img/s  45 s  mem 10.09 GB
+epoch 48/100  loss 1.3811  264 img/s  45 s  mem 10.09 GB
+epoch 49/100  loss 1.3840  263 img/s  45 s  mem 10.09 GB
+epoch 50/100  loss 1.3763  265 img/s  45 s  mem 10.09 GB  val mAP@R 0.2510  R@1 0.6820  proj_std 0.0864
+epoch 51/100  loss 1.3760  263 img/s  45 s  mem 10.09 GB
+epoch 52/100  loss 1.3663  263 img/s  45 s  mem 10.09 GB
+epoch 53/100  loss 1.3729  263 img/s  45 s  mem 10.09 GB
+epoch 54/100  loss 1.3688  265 img/s  45 s  mem 10.09 GB
+epoch 55/100  loss 1.3675  264 img/s  45 s  mem 10.09 GB  val mAP@R 0.2497  R@1 0.6871  proj_std 0.0865
+epoch 56/100  loss 1.3571  264 img/s  45 s  mem 10.09 GB
+epoch 57/100  loss 1.3588  260 img/s  45 s  mem 10.09 GB
+epoch 58/100  loss 1.3545  263 img/s  45 s  mem 10.09 GB
+epoch 59/100  loss 1.3568  266 img/s  45 s  mem 10.09 GB
+epoch 60/100  loss 1.3522  264 img/s  45 s  mem 10.09 GB  val mAP@R 0.2465  R@1 0.6846  proj_std 0.0867
+epoch 61/100  loss 1.3510  264 img/s  45 s  mem 10.09 GB
+epoch 62/100  loss 1.3491  263 img/s  45 s  mem 10.09 GB
+epoch 63/100  loss 1.3537  263 img/s  45 s  mem 10.09 GB
+epoch 64/100  loss 1.3435  262 img/s  45 s  mem 10.09 GB
+epoch 65/100  loss 1.3481  264 img/s  45 s  mem 10.09 GB  val mAP@R 0.2511  R@1 0.6913  proj_std 0.0867
+epoch 66/100  loss 1.3350  261 img/s  45 s  mem 10.09 GB
+epoch 67/100  loss 1.3410  263 img/s  45 s  mem 10.09 GB
+epoch 68/100  loss 1.3413  265 img/s  45 s  mem 10.09 GB
+epoch 69/100  loss 1.3388  265 img/s  45 s  mem 10.09 GB
+epoch 70/100  loss 1.3349  261 img/s  45 s  mem 10.09 GB  val mAP@R 0.2537  R@1 0.6862  proj_std 0.0869
+epoch 71/100  loss 1.3338  264 img/s  45 s  mem 10.09 GB
+epoch 72/100  loss 1.3334  265 img/s  45 s  mem 10.09 GB
+epoch 73/100  loss 1.3316  266 img/s  44 s  mem 10.09 GB
+epoch 74/100  loss 1.3331  265 img/s  45 s  mem 10.09 GB
+epoch 75/100  loss 1.3306  265 img/s  45 s  mem 10.09 GB  val mAP@R 0.2509  R@1 0.6921  proj_std 0.0869
+epoch 76/100  loss 1.3295  262 img/s  45 s  mem 10.09 GB
+epoch 77/100  loss 1.3148  264 img/s  45 s  mem 10.09 GB
+epoch 78/100  loss 1.3246  265 img/s  45 s  mem 10.09 GB
+epoch 79/100  loss 1.3224  266 img/s  44 s  mem 10.09 GB
+epoch 80/100  loss 1.3153  264 img/s  45 s  mem 10.09 GB  val mAP@R 0.2533  R@1 0.6955  proj_std 0.0869
+epoch 81/100  loss 1.3226  264 img/s  45 s  mem 10.09 GB
+epoch 82/100  loss 1.3201  265 img/s  45 s  mem 10.09 GB
+epoch 83/100  loss 1.3203  263 img/s  45 s  mem 10.09 GB
+epoch 84/100  loss 1.3178  261 img/s  45 s  mem 10.09 GB
+epoch 85/100  loss 1.3188  264 img/s  45 s  mem 10.09 GB  val mAP@R 0.2529  R@1 0.6896  proj_std 0.0868
+epoch 86/100  loss 1.3198  264 img/s  45 s  mem 10.09 GB
+epoch 87/100  loss 1.3252  264 img/s  45 s  mem 10.09 GB
+epoch 88/100  loss 1.3166  262 img/s  45 s  mem 10.09 GB
+epoch 89/100  loss 1.3141  263 img/s  45 s  mem 10.09 GB
+epoch 90/100  loss 1.3129  265 img/s  45 s  mem 10.09 GB  val mAP@R 0.2533  R@1 0.6896  proj_std 0.0869
+epoch 91/100  loss 1.3154  264 img/s  45 s  mem 10.09 GB
+epoch 92/100  loss 1.3054  263 img/s  45 s  mem 10.09 GB
+epoch 93/100  loss 1.3134  263 img/s  45 s  mem 10.09 GB
+epoch 94/100  loss 1.3110  265 img/s  45 s  mem 10.09 GB
+epoch 95/100  loss 1.3147  264 img/s  45 s  mem 10.09 GB  val mAP@R 0.2542  R@1 0.6921  proj_std 0.0869
+epoch 96/100  loss 1.3117  264 img/s  45 s  mem 10.09 GB
+epoch 97/100  loss 1.3053  262 img/s  45 s  mem 10.09 GB
+epoch 98/100  loss 1.3122  265 img/s  45 s  mem 10.09 GB
+epoch 99/100  loss 1.3083  265 img/s  45 s  mem 10.09 GB
+epoch 100/100  loss 1.3173  263 img/s  45 s  mem 10.09 GB  val mAP@R 0.2534  R@1 0.6938  proj_std 0.0869
+E1_simclr_frozen [test] {'R@1': 0.4892, 'R@2': 0.6139, 'R@4': 0.7382, 'R@8': 0.8467, 'mAP@R': 0.1168}
+{
+  "run": "simclr",
+  "best_epoch": 0,
+  "best_val": {
+    "epoch": 0,
+    "val_mAP@R": 0.43721578963957863,
+    "val_R@1": 0.8791946308724832,
+    "bb_std": 0.02405572310090065,
+    "bb_eff_rank": 326.70440673828125,
+    "proj_std": 0.04953534156084061,
+    "proj_eff_rank": 107.49834442138672
+  },
+  "probe": {
+    "probe_acc": 0.7192737460136414,
+    "probe_train_acc": 1.0
+  },
+  "collapse_val": {
+    "collapse_backbone_std_per_dim": 0.02405572310090065,
+    "collapse_backbone_std_healthy_ref": 0.044194173824159216,
+    "collapse_backbone_effective_rank": 326.70440673828125,
+    "collapse_backbone_dim": 512,
+    "collapse_backbone_uniformity": -1.2971872091293335,
+    "collapse_projector_std_per_dim": 0.04953534156084061,
+    "collapse_projector_std_healthy_ref": 0.08838834764831843,
+    "collapse_projector_effective_rank": 107.49834442138672,
+    "collapse_projector_dim": 128,
+    "collapse_projector_uniformity": -1.2335307598114014
+  },
+  "test": {
+    "R@1": 0.4891964888588791,
+    "R@2": 0.6139432815665091,
+    "R@4": 0.738183659689399,
+    "R@8": 0.8467251856853477,
+    "mAP@R": 0.11681172195488859
+  },
+  "gpu_minutes": 76.07180976470312
+}
+run=vicreg device=Apple M4 Pro (mps) ssl images=5864 steps/epoch=45 config={'method': 'vicreg', 'epochs': 100, 'batch_size': 128, 'lr_backbone': 0.0001, 'lr_head': 0.001, 'weight_decay': 0.0001, 'warmup_epochs': 5, 'temperature': 0.2, 'proj_hidden': 2048, 'proj_out': 128, 'aug': 'default', 'amp': False, 'monitor_every': 5, 'seed': 0, 'run_name': None, 'smoke': False}
+epoch 0  val mAP@R 0.4372  R@1 0.8792  proj_std 0.0103
+epoch 1/100  loss 20.4193  264 img/s  52 s  mem 8.55 GB
+epoch 2/100  loss 19.3970  262 img/s  45 s  mem 8.55 GB
+epoch 3/100  loss 18.7670  267 img/s  44 s  mem 8.55 GB
+epoch 4/100  loss 18.4280  267 img/s  44 s  mem 8.55 GB
+epoch 5/100  loss 18.2506  265 img/s  44 s  mem 8.55 GB  val mAP@R 0.2953  R@1 0.7508  proj_std 0.0196
+epoch 6/100  loss 18.0557  262 img/s  45 s  mem 10.08 GB
+epoch 7/100  loss 17.8877  258 img/s  46 s  mem 10.08 GB
+epoch 8/100  loss 17.7286  260 img/s  47 s  mem 10.08 GB
+epoch 9/100  loss 17.6484  259 img/s  46 s  mem 10.08 GB
+epoch 10/100  loss 17.5009  260 img/s  45 s  mem 10.08 GB  val mAP@R 0.2728  R@1 0.7122  proj_std 0.0204
+epoch 11/100  loss 17.4435  261 img/s  45 s  mem 10.85 GB
+epoch 12/100  loss 17.3555  261 img/s  45 s  mem 10.85 GB
+epoch 13/100  loss 17.2905  261 img/s  45 s  mem 10.85 GB
+epoch 14/100  loss 17.2271  261 img/s  45 s  mem 10.85 GB
+epoch 15/100  loss 17.1257  259 img/s  46 s  mem 10.85 GB  val mAP@R 0.2872  R@1 0.7173  proj_std 0.0211
+epoch 16/100  loss 17.0978  260 img/s  46 s  mem 10.85 GB
+epoch 17/100  loss 17.0289  261 img/s  45 s  mem 10.85 GB
+epoch 18/100  loss 17.0088  260 img/s  45 s  mem 10.85 GB
+epoch 19/100  loss 16.9561  260 img/s  46 s  mem 10.85 GB
+epoch 20/100  loss 16.8883  258 img/s  46 s  mem 10.85 GB  val mAP@R 0.2765  R@1 0.6971  proj_std 0.0213
+epoch 21/100  loss 16.8625  259 img/s  46 s  mem 10.85 GB
+epoch 22/100  loss 16.8326  260 img/s  46 s  mem 10.85 GB
+epoch 23/100  loss 16.7992  260 img/s  46 s  mem 10.85 GB
+epoch 24/100  loss 16.7854  262 img/s  45 s  mem 10.85 GB
+epoch 25/100  loss 16.7687  262 img/s  45 s  mem 10.85 GB  val mAP@R 0.2935  R@1 0.7106  proj_std 0.0214
+epoch 26/100  loss 16.7121  261 img/s  45 s  mem 10.85 GB
+epoch 27/100  loss 16.6485  260 img/s  46 s  mem 10.85 GB
+epoch 28/100  loss 16.6415  261 img/s  45 s  mem 10.85 GB
+epoch 29/100  loss 16.5952  261 img/s  45 s  mem 10.85 GB
+epoch 30/100  loss 16.5925  259 img/s  46 s  mem 10.85 GB  val mAP@R 0.2910  R@1 0.7055  proj_std 0.0215
+epoch 31/100  loss 16.5289  261 img/s  45 s  mem 10.85 GB
+epoch 32/100  loss 16.5216  261 img/s  45 s  mem 10.85 GB
+epoch 33/100  loss 16.4845  261 img/s  45 s  mem 10.85 GB
+epoch 34/100  loss 16.4505  260 img/s  45 s  mem 10.85 GB
+epoch 35/100  loss 16.4491  261 img/s  46 s  mem 10.85 GB  val mAP@R 0.2988  R@1 0.7089  proj_std 0.0216
+epoch 36/100  loss 16.4113  259 img/s  46 s  mem 10.85 GB
+epoch 37/100  loss 16.4056  259 img/s  46 s  mem 10.85 GB
+epoch 38/100  loss 16.3533  259 img/s  46 s  mem 10.85 GB
+epoch 39/100  loss 16.3274  262 img/s  45 s  mem 10.85 GB
+epoch 40/100  loss 16.3481  261 img/s  45 s  mem 10.85 GB  val mAP@R 0.2968  R@1 0.7013  proj_std 0.0217
+epoch 41/100  loss 16.2770  259 img/s  46 s  mem 10.85 GB
+epoch 42/100  loss 16.2889  259 img/s  46 s  mem 10.85 GB
+epoch 43/100  loss 16.2630  260 img/s  46 s  mem 10.85 GB
+epoch 44/100  loss 16.2338  261 img/s  45 s  mem 10.85 GB
+epoch 45/100  loss 16.1831  259 img/s  46 s  mem 10.85 GB  val mAP@R 0.2986  R@1 0.7164  proj_std 0.0218
+epoch 46/100  loss 16.2062  259 img/s  46 s  mem 10.85 GB
+epoch 47/100  loss 16.2073  262 img/s  45 s  mem 10.85 GB
+epoch 48/100  loss 16.1733  262 img/s  45 s  mem 10.85 GB
+epoch 49/100  loss 16.1663  261 img/s  45 s  mem 10.85 GB
+epoch 50/100  loss 16.1613  260 img/s  46 s  mem 10.85 GB  val mAP@R 0.3025  R@1 0.7148  proj_std 0.0218
+epoch 51/100  loss 16.1250  256 img/s  46 s  mem 10.85 GB
+epoch 52/100  loss 16.0892  261 img/s  46 s  mem 10.85 GB
+epoch 53/100  loss 16.0956  261 img/s  45 s  mem 10.85 GB
+epoch 54/100  loss 16.0745  262 img/s  45 s  mem 10.85 GB
+epoch 55/100  loss 16.0746  260 img/s  45 s  mem 10.85 GB  val mAP@R 0.3042  R@1 0.7206  proj_std 0.0218
+epoch 56/100  loss 16.0380  260 img/s  45 s  mem 10.85 GB
+epoch 57/100  loss 16.0275  258 img/s  46 s  mem 10.85 GB
+epoch 58/100  loss 16.0050  260 img/s  46 s  mem 10.85 GB
+epoch 59/100  loss 16.0133  261 img/s  45 s  mem 10.85 GB
+epoch 60/100  loss 15.9842  261 img/s  45 s  mem 10.85 GB  val mAP@R 0.3023  R@1 0.7206  proj_std 0.0218
+epoch 61/100  loss 15.9804  260 img/s  45 s  mem 10.85 GB
+epoch 62/100  loss 15.9809  260 img/s  46 s  mem 10.85 GB
+epoch 63/100  loss 15.9776  260 img/s  46 s  mem 10.85 GB
+epoch 64/100  loss 15.9309  258 img/s  46 s  mem 10.85 GB
+epoch 65/100  loss 15.9485  261 img/s  45 s  mem 10.85 GB  val mAP@R 0.3081  R@1 0.7206  proj_std 0.0219
+epoch 66/100  loss 15.8946  259 img/s  46 s  mem 10.85 GB
+epoch 67/100  loss 15.9041  260 img/s  46 s  mem 10.85 GB
+epoch 68/100  loss 15.9053  261 img/s  45 s  mem 10.85 GB
+epoch 69/100  loss 15.8900  260 img/s  45 s  mem 10.85 GB
+epoch 70/100  loss 15.8703  261 img/s  46 s  mem 10.85 GB  val mAP@R 0.3095  R@1 0.7282  proj_std 0.0219
+epoch 71/100  loss 15.8626  261 img/s  45 s  mem 10.85 GB
+epoch 72/100  loss 15.8629  261 img/s  45 s  mem 10.85 GB
+epoch 73/100  loss 15.8489  260 img/s  46 s  mem 10.85 GB
+epoch 74/100  loss 15.8400  261 img/s  45 s  mem 10.85 GB
+epoch 75/100  loss 15.8413  261 img/s  45 s  mem 10.85 GB  val mAP@R 0.3101  R@1 0.7282  proj_std 0.0219
+epoch 76/100  loss 15.8399  259 img/s  46 s  mem 10.85 GB
+epoch 77/100  loss 15.7740  258 img/s  46 s  mem 10.85 GB
+epoch 78/100  loss 15.8115  259 img/s  46 s  mem 10.85 GB
+epoch 79/100  loss 15.7998  259 img/s  46 s  mem 10.85 GB
+epoch 80/100  loss 15.7697  258 img/s  46 s  mem 10.85 GB  val mAP@R 0.3104  R@1 0.7307  proj_std 0.0219
+epoch 81/100  loss 15.7987  261 img/s  45 s  mem 10.85 GB
+epoch 82/100  loss 15.7800  259 img/s  46 s  mem 10.85 GB
+epoch 83/100  loss 15.7789  260 img/s  46 s  mem 10.85 GB
+epoch 84/100  loss 15.7722  260 img/s  46 s  mem 10.85 GB
+epoch 85/100  loss 15.7679  261 img/s  45 s  mem 10.85 GB  val mAP@R 0.3106  R@1 0.7290  proj_std 0.0219
+epoch 86/100  loss 15.7781  261 img/s  45 s  mem 10.85 GB
+epoch 87/100  loss 15.8003  260 img/s  46 s  mem 10.85 GB
+epoch 88/100  loss 15.7734  261 img/s  45 s  mem 10.85 GB
+epoch 89/100  loss 15.7588  261 img/s  45 s  mem 10.85 GB
+epoch 90/100  loss 15.7470  261 img/s  45 s  mem 10.85 GB  val mAP@R 0.3099  R@1 0.7273  proj_std 0.0219
+epoch 91/100  loss 15.7570  258 img/s  46 s  mem 10.85 GB
+epoch 92/100  loss 15.7131  259 img/s  46 s  mem 10.85 GB
+epoch 93/100  loss 15.7455  261 img/s  45 s  mem 10.85 GB
+epoch 94/100  loss 15.7492  260 img/s  45 s  mem 10.85 GB
+epoch 95/100  loss 15.7439  262 img/s  46 s  mem 10.85 GB  val mAP@R 0.3114  R@1 0.7273  proj_std 0.0219
+epoch 96/100  loss 15.7486  261 img/s  45 s  mem 10.85 GB
+epoch 97/100  loss 15.7063  262 img/s  45 s  mem 10.85 GB
+epoch 98/100  loss 15.7484  260 img/s  45 s  mem 10.85 GB
+epoch 99/100  loss 15.7295  261 img/s  45 s  mem 10.85 GB
+epoch 100/100  loss 15.7603  262 img/s  45 s  mem 10.85 GB  val mAP@R 0.3110  R@1 0.7307  proj_std 0.0219
+E1_vicreg_frozen [test] {'R@1': 0.4892, 'R@2': 0.6139, 'R@4': 0.7382, 'R@8': 0.8467, 'mAP@R': 0.1168}
+{
+  "run": "vicreg",
+  "best_epoch": 0,
+  "best_val": {
+    "epoch": 0,
+    "val_mAP@R": 0.43721578963957863,
+    "val_R@1": 0.8791946308724832,
+    "bb_std": 0.02405572310090065,
+    "bb_eff_rank": 326.70440673828125,
+    "proj_std": 0.010316066443920135,
+    "proj_eff_rank": 648.8800659179688
+  },
+  "probe": {
+    "probe_acc": 0.714385449886322,
+    "probe_train_acc": 1.0
+  },
+  "collapse_val": {
+    "collapse_backbone_std_per_dim": 0.02405572310090065,
+    "collapse_backbone_std_healthy_ref": 0.044194173824159216,
+    "collapse_backbone_effective_rank": 326.70440673828125,
+    "collapse_backbone_dim": 512,
+    "collapse_backbone_uniformity": -1.2971872091293335,
+    "collapse_projector_std_per_dim": 0.010316066443920135,
+    "collapse_projector_std_healthy_ref": 0.022097086912079608,
+    "collapse_projector_effective_rank": 648.8800659179688,
+    "collapse_projector_dim": 2048,
+    "collapse_projector_uniformity": -0.8681648969650269
+  },
+  "test": {
+    "R@1": 0.4891964888588791,
+    "R@2": 0.6139432815665091,
+    "R@4": 0.738183659689399,
+    "R@8": 0.8467251856853477,
+    "mAP@R": 0.11681172195488859
+  },
+  "gpu_minutes": 77.27320810159047
+}

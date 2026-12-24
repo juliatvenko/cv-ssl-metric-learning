@@ -1,0 +1,45 @@
+{
+  "run": "E2_proxy_anchor_ssl_s2",
+  "loss": "proxy_anchor",
+  "init": "ssl:vicreg",
+  "label_fraction": 1.0,
+  "seed": 2,
+  "best_val": {
+    "epoch": 28,
+    "R@1": 0.8993288590604027,
+    "R@2": 0.9463087248322147,
+    "R@4": 0.9656040268456376,
+    "R@8": 0.9807046979865772,
+    "mAP@R": 0.5520131699107538
+  },
+  "gpu_minutes": 9.483788486321767,
+  "checkpoint": "E2_proxy_anchor_ssl_s2.pt",
+  "config": {
+    "loss": "proxy_anchor",
+    "init": "checkpoints/vicreg_lr1e-5_last.pt",
+    "init_name": "ssl:vicreg",
+    "run_name": "E2_proxy_anchor_ssl_s2",
+    "label_fraction": 1.0,
+    "epochs": 30,
+    "steps_per_epoch": 0,
+    "P": 16,
+    "K": 8,
+    "embed_dim": 512,
+    "lr_backbone": 3e-05,
+    "lr_head": 0.001,
+    "weight_decay": 0.0001,
+    "margin": 0.1,
+    "alpha": 32.0,
+    "freeze_bn": false,
+    "eval_every": 2,
+    "seed": 2,
+    "no_test": false
+  },
+  "test": {
+    "R@1": 0.5449020931802836,
+    "R@2": 0.6737002025658338,
+    "R@4": 0.7813977042538826,
+    "R@8": 0.8668129642133694,
+    "mAP@R": 0.17173111043587183
+  }
+}

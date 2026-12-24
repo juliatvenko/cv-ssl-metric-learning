@@ -1,0 +1,46 @@
+{
+  "run": "simclr_fbn",
+  "best_epoch": 5,
+  "best_val": {
+    "epoch": 5,
+    "val_mAP@R": 0.30850981573156433,
+    "val_R@1": 0.8011744966442953,
+    "bb_std": 0.023846499621868134,
+    "bb_eff_rank": 304.9240417480469,
+    "proj_std": 0.08473146706819534,
+    "proj_eff_rank": 72.54854583740234
+  },
+  "best_val_incl_epoch0": {
+    "epoch": 0,
+    "val_mAP@R": 0.43721578963957863,
+    "val_R@1": 0.8791946308724832,
+    "bb_std": 0.02405572310090065,
+    "bb_eff_rank": 326.70440673828125,
+    "proj_std": 0.04953534156084061,
+    "proj_eff_rank": 107.49834442138672
+  },
+  "probe": {
+    "probe_acc": 0.6550279259681702,
+    "probe_train_acc": 1.0
+  },
+  "collapse_val": {
+    "collapse_backbone_std_per_dim": 0.023846499621868134,
+    "collapse_backbone_std_healthy_ref": 0.044194173824159216,
+    "collapse_backbone_effective_rank": 304.9240417480469,
+    "collapse_backbone_dim": 512,
+    "collapse_backbone_uniformity": -1.3219579458236694,
+    "collapse_projector_std_per_dim": 0.08473146706819534,
+    "collapse_projector_std_healthy_ref": 0.08838834764831843,
+    "collapse_projector_effective_rank": 72.54854583740234,
+    "collapse_projector_dim": 128,
+    "collapse_projector_uniformity": -3.4077746868133545
+  },
+  "test": {
+    "R@1": 0.37356515867656986,
+    "R@2": 0.4986495611073599,
+    "R@4": 0.6281228899392303,
+    "R@8": 0.74949358541526,
+    "mAP@R": 0.07290829775384355
+  },
+  "gpu_minutes": 74.4791477839152
+}

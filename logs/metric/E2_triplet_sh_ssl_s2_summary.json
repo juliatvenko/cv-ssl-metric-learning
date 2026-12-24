@@ -1,0 +1,45 @@
+{
+  "run": "E2_triplet_sh_ssl_s2",
+  "loss": "triplet_sh",
+  "init": "ssl:vicreg",
+  "label_fraction": 1.0,
+  "seed": 2,
+  "best_val": {
+    "epoch": 6,
+    "R@1": 0.8674496644295302,
+    "R@2": 0.9228187919463087,
+    "R@4": 0.9488255033557047,
+    "R@8": 0.9748322147651006,
+    "mAP@R": 0.4896022647821483
+  },
+  "gpu_minutes": 8.839935453732808,
+  "checkpoint": "E2_triplet_sh_ssl_s2.pt",
+  "config": {
+    "loss": "triplet_sh",
+    "init": "checkpoints/vicreg_lr1e-5_last.pt",
+    "init_name": "ssl:vicreg",
+    "run_name": "E2_triplet_sh_ssl_s2",
+    "label_fraction": 1.0,
+    "epochs": 30,
+    "steps_per_epoch": 0,
+    "P": 16,
+    "K": 8,
+    "embed_dim": 512,
+    "lr_backbone": 3e-05,
+    "lr_head": 0.001,
+    "weight_decay": 0.0001,
+    "margin": 0.2,
+    "alpha": 32.0,
+    "freeze_bn": false,
+    "eval_every": 2,
+    "seed": 2,
+    "no_test": false
+  },
+  "test": {
+    "R@1": 0.46421336934503715,
+    "R@2": 0.5948683322079676,
+    "R@4": 0.7064483457123565,
+    "R@8": 0.8097569209993247,
+    "mAP@R": 0.14428648104346306
+  }
+}

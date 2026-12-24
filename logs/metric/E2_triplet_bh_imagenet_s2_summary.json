@@ -1,0 +1,45 @@
+{
+  "run": "E2_triplet_bh_imagenet_s2",
+  "loss": "triplet_bh",
+  "init": "imagenet",
+  "label_fraction": 1.0,
+  "seed": 2,
+  "best_val": {
+    "epoch": 6,
+    "R@1": 0.8481543624161074,
+    "R@2": 0.9295302013422819,
+    "R@4": 0.964765100671141,
+    "R@8": 0.9823825503355704,
+    "mAP@R": 0.41968857023611794
+  },
+  "gpu_minutes": 9.322781984011332,
+  "checkpoint": "E2_triplet_bh_imagenet_s2.pt",
+  "config": {
+    "loss": "triplet_bh",
+    "init": "imagenet",
+    "init_name": null,
+    "run_name": "E2_triplet_bh_imagenet_s2",
+    "label_fraction": 1.0,
+    "epochs": 30,
+    "steps_per_epoch": 0,
+    "P": 16,
+    "K": 8,
+    "embed_dim": 512,
+    "lr_backbone": 0.0001,
+    "lr_head": 0.001,
+    "weight_decay": 0.0001,
+    "margin": 0.2,
+    "alpha": 32.0,
+    "freeze_bn": false,
+    "eval_every": 2,
+    "seed": 2,
+    "no_test": false
+  },
+  "test": {
+    "R@1": 0.4572923700202566,
+    "R@2": 0.5894665766374072,
+    "R@4": 0.7182646860229575,
+    "R@8": 0.8298446995273464,
+    "mAP@R": 0.11116353824636852
+  }
+}

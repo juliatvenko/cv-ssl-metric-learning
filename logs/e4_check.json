@@ -1,0 +1,4 @@
+{
+  "checkpoint": "checkpoints/metric/E2_proxy_anchor_ssl_s2.pt",
+  "own_copies_in_exact_top10": 0.7519750168804862
+}

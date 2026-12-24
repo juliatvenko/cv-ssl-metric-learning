@@ -1,0 +1,45 @@
+{
+  "run": "B1_supervised_ce",
+  "loss": "ce",
+  "init": "imagenet",
+  "label_fraction": 1.0,
+  "seed": 0,
+  "best_val": {
+    "epoch": 8,
+    "R@1": 0.889261744966443,
+    "R@2": 0.9337248322147651,
+    "R@4": 0.9689597315436241,
+    "R@8": 0.9874161073825504,
+    "mAP@R": 0.5023992032754753
+  },
+  "gpu_minutes": 8.731873965263366,
+  "checkpoint": "B1_supervised_ce.pt",
+  "config": {
+    "loss": "ce",
+    "init": "imagenet",
+    "init_name": null,
+    "run_name": "B1_supervised_ce",
+    "label_fraction": 1.0,
+    "epochs": 30,
+    "steps_per_epoch": 0,
+    "P": 16,
+    "K": 8,
+    "embed_dim": 512,
+    "lr_backbone": 0.0001,
+    "lr_head": 0.001,
+    "weight_decay": 0.0001,
+    "margin": 0.0,
+    "alpha": 32.0,
+    "freeze_bn": false,
+    "eval_every": 2,
+    "seed": 0,
+    "no_test": false
+  },
+  "test": {
+    "R@1": 0.5344361917623227,
+    "R@2": 0.6661039837947332,
+    "R@4": 0.775658338960162,
+    "R@8": 0.862761647535449,
+    "mAP@R": 0.1651753989345534
+  }
+}

@@ -1,0 +1,11 @@
+\begin{tabular}{lrrrrr}
+\toprule
+Index & Overlap@10 & ms, batch 1 & ms, batch 1,000 & Build, s & MB \\ \midrule
+Flat (exact) & 1 & 2.060 & 0.096 & 0.03 & 391 \\
+HNSW, efSearch 16 & 0.9965 & 0.058 & 0.006 & 15.24 & 443 \\
+HNSW, efSearch 32 & 0.9978 & 0.069 & 0.012 & 15.34 & 443 \\
+HNSW, efSearch 64 & 0.9981 & 0.143 & 0.028 & 15.45 & 443 \\
+HNSW, efSearch 128 & 0.9982 & 0.284 & 0.062 & 15.55 & 443 \\
+HNSW, efSearch 256 & 0.9983 & 0.543 & 0.115 & 15.43 & 443 \\
+\bottomrule
+\end{tabular}

@@ -1,0 +1,13 @@
+\begin{tabular}{lrrrrr}
+\toprule
+Model & val mAP@R & test mAP@R & mean cos & std & rank \\ \midrule
+ImageNet, frozen (B2) & 0.437 & 0.117 & 0.666 & 0.54 & 327 \\
+Cross-entropy, ImageNet (B1) & 0.502 & 0.165 & 0.572 & 0.64 & 322 \\
+Triplet batch-hard, ImageNet & 0.404 $\pm$ 0.014 & 0.109 $\pm$ 0.002 & 0.997 & 0.05 & 317 \\
+Triplet batch-hard, VICReg & 0.467 $\pm$ 0.001 & 0.128 $\pm$ 0.008 & 0.999 & 0.03 & 305 \\
+Triplet semi-hard, ImageNet & 0.474 $\pm$ 0.010 & 0.141 $\pm$ 0.003 & 0.105 & 0.93 & 165 \\
+Triplet semi-hard, VICReg & 0.499 $\pm$ 0.008 & 0.146 $\pm$ 0.002 & 0.134 & 0.92 & 158 \\
+Proxy-Anchor, ImageNet & 0.515 $\pm$ 0.006 & 0.168 $\pm$ 0.003 & 0.624 & 0.61 & 199 \\
+Proxy-Anchor, VICReg & 0.546 $\pm$ 0.006 & 0.168 $\pm$ 0.004 & 0.613 & 0.62 & 190 \\
+\bottomrule
+\end{tabular}

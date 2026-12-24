@@ -1,0 +1,91 @@
+\begin{longtable}{p{0.40\linewidth}p{0.42\linewidth}r}
+\toprule
+Run & Purpose & Minutes \\ \midrule \endhead
+simclr & E1 SSL simclr, 100 epochs & 76.07 \\
+simclr\_final\_eval & E1 linear probe + test retrieval & 0.36 \\
+vicreg & E1 SSL vicreg, 100 epochs & 77.27 \\
+vicreg\_final\_eval & E1 linear probe + test retrieval & 0.37 \\
+simclr\_lr1e-5 & E1 SSL simclr, 100 epochs & 138.70 \\
+simclr\_lr1e-5\_final\_eval & E1 linear probe + test retrieval & 0.39 \\
+vicreg\_lr1e-5 & E1 SSL vicreg, 100 epochs & 81.46 \\
+vicreg\_lr1e-5\_final\_eval & E1 linear probe + test retrieval & 0.38 \\
+diag\_bn\_only & E1 SSL simclr, 5 epochs & 4.09 \\
+diag\_bn\_cropflip & E1 SSL simclr, 1 epochs & 0.91 \\
+diag\_bn\_cropflip\_fbn & E1 SSL simclr, 1 epochs & 0.89 \\
+simclr\_fbn & E1 SSL simclr, 100 epochs & 74.48 \\
+simclr\_fbn\_final\_eval & E1 linear probe + test retrieval & 0.39 \\
+vicreg\_fbn & E1 SSL vicreg, 100 epochs & 75.55 \\
+vicreg\_fbn\_final\_eval & E1 linear probe + test retrieval & 0.40 \\
+simclr\_fbn\_cropflip & E1 SSL simclr, 100 epochs & 71.74 \\
+simclr\_fbn\_cropflip\_final\_eval & E1 linear probe + test retrieval & 0.40 \\
+vicreg\_fbn\_cropflip & E1 SSL vicreg, 100 epochs & 72.67 \\
+vicreg\_fbn\_cropflip\_final\_eval & E1 linear probe + test retrieval & 0.40 \\
+E1\_simclr\_lr1e-5\_ep100\_frozen & E1 test retrieval, epoch 100 & 0.19 \\
+E1\_vicreg\_lr1e-5\_ep100\_frozen & E1 test retrieval, epoch 100 & 0.15 \\
+smoke\_triplet\_bh & triplet\_bh, init ssl:vicreg, labels 1.0, tuning on val & 0.73 \\
+smoke\_proxy\_anchor & proxy\_anchor, init ssl:vicreg, labels 1.0, tuning on val & 0.70 \\
+B1\_supervised\_ce & ce, init imagenet, labels 1.0 & 8.73 \\
+tune\_triplet\_bh\_imagenet\_lr3e-5 & triplet\_bh, init imagenet, labels 1.0, tuning on val & 9.05 \\
+tune\_triplet\_bh\_imagenet\_lr1e-4 & triplet\_bh, init imagenet, labels 1.0, tuning on val & 9.08 \\
+tune\_triplet\_bh\_imagenet\_lr3e-4 & triplet\_bh, init imagenet, labels 1.0, tuning on val & 8.97 \\
+tune\_triplet\_bh\_ssl\_lr3e-5 & triplet\_bh, init ssl:vicreg, labels 1.0, tuning on val & 9.04 \\
+tune\_triplet\_bh\_ssl\_lr1e-4 & triplet\_bh, init ssl:vicreg, labels 1.0, tuning on val & 9.22 \\
+tune\_triplet\_bh\_ssl\_lr3e-4 & triplet\_bh, init ssl:vicreg, labels 1.0, tuning on val & 9.20 \\
+tune\_proxy\_anchor\_imagenet\_lr3e-5 & proxy\_anchor, init imagenet, labels 1.0, tuning on val & 9.21 \\
+tune\_proxy\_anchor\_imagenet\_lr1e-4 & proxy\_anchor, init imagenet, labels 1.0, tuning on val & 9.08 \\
+tune\_proxy\_anchor\_imagenet\_lr3e-4 & proxy\_anchor, init imagenet, labels 1.0, tuning on val & 9.00 \\
+tune\_proxy\_anchor\_ssl\_lr3e-5 & proxy\_anchor, init ssl:vicreg, labels 1.0, tuning on val & 8.94 \\
+tune\_proxy\_anchor\_ssl\_lr1e-4 & proxy\_anchor, init ssl:vicreg, labels 1.0, tuning on val & 8.92 \\
+tune\_proxy\_anchor\_ssl\_lr3e-4 & proxy\_anchor, init ssl:vicreg, labels 1.0, tuning on val & 8.95 \\
+E2\_triplet\_bh\_imagenet\_s0 & triplet\_bh, init imagenet, labels 1.0 & 9.05 \\
+E2\_triplet\_bh\_ssl\_s0 & triplet\_bh, init ssl:vicreg, labels 1.0 & 9.28 \\
+E2\_proxy\_anchor\_imagenet\_s0 & proxy\_anchor, init imagenet, labels 1.0 & 9.26 \\
+E2\_proxy\_anchor\_ssl\_s0 & proxy\_anchor, init ssl:vicreg, labels 1.0 & 9.40 \\
+E2\_triplet\_bh\_imagenet\_s1 & triplet\_bh, init imagenet, labels 1.0 & 9.27 \\
+E2\_triplet\_bh\_ssl\_s1 & triplet\_bh, init ssl:vicreg, labels 1.0 & 9.18 \\
+E2\_proxy\_anchor\_imagenet\_s1 & proxy\_anchor, init imagenet, labels 1.0 & 9.12 \\
+E2\_proxy\_anchor\_ssl\_s1 & proxy\_anchor, init ssl:vicreg, labels 1.0 & 9.30 \\
+E2\_triplet\_bh\_imagenet\_s2 & triplet\_bh, init imagenet, labels 1.0 & 9.32 \\
+E2\_triplet\_bh\_ssl\_s2 & triplet\_bh, init ssl:vicreg, labels 1.0 & 9.42 \\
+E2\_proxy\_anchor\_imagenet\_s2 & proxy\_anchor, init imagenet, labels 1.0 & 9.50 \\
+E2\_proxy\_anchor\_ssl\_s2 & proxy\_anchor, init ssl:vicreg, labels 1.0 & 9.48 \\
+E3\_proxy\_anchor\_imagenet\_f0.1\_s0 & proxy\_anchor, init imagenet, labels 0.1 & 9.34 \\
+E3\_proxy\_anchor\_ssl\_f0.1\_s0 & proxy\_anchor, init ssl:vicreg, labels 0.1 & 9.45 \\
+E3\_proxy\_anchor\_imagenet\_f0.1\_s1 & proxy\_anchor, init imagenet, labels 0.1 & 9.56 \\
+E3\_proxy\_anchor\_ssl\_f0.1\_s1 & proxy\_anchor, init ssl:vicreg, labels 0.1 & 9.28 \\
+E3\_proxy\_anchor\_imagenet\_f0.1\_s2 & proxy\_anchor, init imagenet, labels 0.1 & 9.20 \\
+E3\_proxy\_anchor\_ssl\_f0.1\_s2 & proxy\_anchor, init ssl:vicreg, labels 0.1 & 9.52 \\
+E53\_color\_s0 & proxy\_anchor, init ssl:vicreg\_fbn, labels 1.0 & 9.28 \\
+E53\_nocolor\_s0 & proxy\_anchor, init ssl:vicreg\_fbn\_cropflip, labels 1.0 & 9.27 \\
+E53\_color\_s1 & proxy\_anchor, init ssl:vicreg\_fbn, labels 1.0 & 9.13 \\
+E53\_nocolor\_s1 & proxy\_anchor, init ssl:vicreg\_fbn\_cropflip, labels 1.0 & 9.14 \\
+E53\_color\_s2 & proxy\_anchor, init ssl:vicreg\_fbn, labels 1.0 & 9.07 \\
+E53\_nocolor\_s2 & proxy\_anchor, init ssl:vicreg\_fbn\_cropflip, labels 1.0 & 9.21 \\
+open\_features\_resnet18\_imagenet & bonus: embed all images & 0.37 \\
+OPEN\_resnet18\_imagenet\_head\_f1.0\_s0 & bonus: Proxy-Anchor head on frozen features & 0.02 \\
+OPEN\_resnet18\_imagenet\_head\_f1.0\_s1 & bonus: Proxy-Anchor head on frozen features & 0.02 \\
+OPEN\_resnet18\_imagenet\_head\_f1.0\_s2 & bonus: Proxy-Anchor head on frozen features & 0.02 \\
+OPEN\_resnet18\_imagenet\_head\_f0.1\_s0 & bonus: Proxy-Anchor head on frozen features & 0.02 \\
+OPEN\_resnet18\_imagenet\_head\_f0.1\_s1 & bonus: Proxy-Anchor head on frozen features & 0.02 \\
+OPEN\_resnet18\_imagenet\_head\_f0.1\_s2 & bonus: Proxy-Anchor head on frozen features & 0.02 \\
+open\_features\_dinov2\_vits14 & bonus: embed all images & 0.96 \\
+OPEN\_dinov2\_vits14\_head\_f1.0\_s0 & bonus: Proxy-Anchor head on frozen features & 0.02 \\
+OPEN\_dinov2\_vits14\_head\_f1.0\_s1 & bonus: Proxy-Anchor head on frozen features & 0.02 \\
+OPEN\_dinov2\_vits14\_head\_f1.0\_s2 & bonus: Proxy-Anchor head on frozen features & 0.02 \\
+OPEN\_dinov2\_vits14\_head\_f0.1\_s0 & bonus: Proxy-Anchor head on frozen features & 0.02 \\
+OPEN\_dinov2\_vits14\_head\_f0.1\_s1 & bonus: Proxy-Anchor head on frozen features & 0.02 \\
+OPEN\_dinov2\_vits14\_head\_f0.1\_s2 & bonus: Proxy-Anchor head on frozen features & 0.02 \\
+tune\_triplet\_sh\_imagenet\_lr3e-5 & triplet\_sh, init imagenet, labels 1.0, tuning on val & 9.16 \\
+tune\_triplet\_sh\_imagenet\_lr1e-4 & triplet\_sh, init imagenet, labels 1.0, tuning on val & 9.30 \\
+tune\_triplet\_sh\_imagenet\_lr3e-4 & triplet\_sh, init imagenet, labels 1.0, tuning on val & 9.10 \\
+tune\_triplet\_sh\_ssl\_lr3e-5 & triplet\_sh, init ssl:vicreg, labels 1.0, tuning on val & 9.11 \\
+tune\_triplet\_sh\_ssl\_lr1e-4 & triplet\_sh, init ssl:vicreg, labels 1.0, tuning on val & 9.10 \\
+tune\_triplet\_sh\_ssl\_lr3e-4 & triplet\_sh, init ssl:vicreg, labels 1.0, tuning on val & 8.82 \\
+E2\_triplet\_sh\_imagenet\_s0 & triplet\_sh, init imagenet, labels 1.0 & 8.85 \\
+E2\_triplet\_sh\_ssl\_s0 & triplet\_sh, init ssl:vicreg, labels 1.0 & 8.83 \\
+E2\_triplet\_sh\_imagenet\_s1 & triplet\_sh, init imagenet, labels 1.0 & 8.85 \\
+E2\_triplet\_sh\_ssl\_s1 & triplet\_sh, init ssl:vicreg, labels 1.0 & 8.83 \\
+E2\_triplet\_sh\_imagenet\_s2 & triplet\_sh, init imagenet, labels 1.0 & 8.85 \\
+E2\_triplet\_sh\_ssl\_s2 & triplet\_sh, init ssl:vicreg, labels 1.0 & 8.84 \\
+\bottomrule
+\end{longtable}

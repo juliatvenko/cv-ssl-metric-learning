@@ -1,0 +1,45 @@
+{
+  "run": "E2_proxy_anchor_imagenet_s0",
+  "loss": "proxy_anchor",
+  "init": "imagenet",
+  "label_fraction": 1.0,
+  "seed": 0,
+  "best_val": {
+    "epoch": 30,
+    "R@1": 0.8976510067114094,
+    "R@2": 0.9370805369127517,
+    "R@4": 0.9639261744966443,
+    "R@8": 0.9848993288590604,
+    "mAP@R": 0.5146189755392399
+  },
+  "gpu_minutes": 9.257900734742483,
+  "checkpoint": "E2_proxy_anchor_imagenet_s0.pt",
+  "config": {
+    "loss": "proxy_anchor",
+    "init": "imagenet",
+    "init_name": null,
+    "run_name": "E2_proxy_anchor_imagenet_s0",
+    "label_fraction": 1.0,
+    "epochs": 30,
+    "steps_per_epoch": 0,
+    "P": 16,
+    "K": 8,
+    "embed_dim": 512,
+    "lr_backbone": 3e-05,
+    "lr_head": 0.001,
+    "weight_decay": 0.0001,
+    "margin": 0.1,
+    "alpha": 32.0,
+    "freeze_bn": false,
+    "eval_every": 2,
+    "seed": 0,
+    "no_test": false
+  },
+  "test": {
+    "R@1": 0.5312288993923024,
+    "R@2": 0.6605334233625928,
+    "R@4": 0.775489534098582,
+    "R@8": 0.8602295746117489,
+    "mAP@R": 0.16809855623615202
+  }
+}

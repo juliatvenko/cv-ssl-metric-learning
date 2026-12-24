@@ -1,0 +1,20 @@
+\begin{tabular}{lllcrrrr}
+\toprule
+Init & Loss & Labels & Seeds & R@1 & R@8 & mAP@R & GPU min \\ \midrule
+random (B0) & none & 0\% & 1 & 0.038 & 0.195 & 0.0032 & 0 \\
+ImageNet (B2) & none & 0\% & 1 & 0.489 & 0.847 & 0.1168 & 0 \\
+ImageNet + SimCLR & none & 0\% & 1 & 0.318 & 0.668 & 0.0571 & 139 \\
+ImageNet + VICReg & none & 0\% & 1 & 0.328 & 0.683 & 0.0618 & 81 \\
+\midrule
+ImageNet (B1) & cross-entropy & 100\% & 1 & 0.534 & 0.863 & 0.1652 & 8.7 \\
+ImageNet & triplet (batch-hard) & 100\% & 3 & 0.456 $\pm$ 0.001 & 0.829 $\pm$ 0.001 & 0.1085 $\pm$ 0.0024 & 9.2 \\
+ImageNet + VICReg & triplet (batch-hard) & 100\% & 3 & 0.496 $\pm$ 0.018 & 0.851 $\pm$ 0.013 & 0.1283 $\pm$ 0.0081 & 9.3 \\
+ImageNet & triplet (semi-hard) & 100\% & 3 & 0.453 $\pm$ 0.003 & 0.809 $\pm$ 0.008 & 0.1409 $\pm$ 0.0033 & 8.8 \\
+ImageNet + VICReg & triplet (semi-hard) & 100\% & 3 & 0.465 $\pm$ 0.006 & 0.812 $\pm$ 0.002 & 0.1458 $\pm$ 0.0016 & 8.8 \\
+ImageNet & Proxy-Anchor & 100\% & 3 & 0.538 $\pm$ 0.010 & 0.856 $\pm$ 0.007 & 0.1683 $\pm$ 0.0030 & 9.3 \\
+ImageNet + VICReg & Proxy-Anchor & 100\% & 3 & 0.534 $\pm$ 0.011 & 0.860 $\pm$ 0.007 & 0.1676 $\pm$ 0.0040 & 9.4 \\
+\midrule
+ImageNet & Proxy-Anchor & 10\% & 3 & 0.452 $\pm$ 0.008 & 0.808 $\pm$ 0.004 & 0.1138 $\pm$ 0.0039 & 9.4 \\
+ImageNet + VICReg & Proxy-Anchor & 10\% & 3 & 0.406 $\pm$ 0.005 & 0.770 $\pm$ 0.004 & 0.0928 $\pm$ 0.0017 & 9.4 \\
+\bottomrule
+\end{tabular}
